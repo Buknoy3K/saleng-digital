@@ -38,7 +38,7 @@ h1,h2,h3,p{margin:0}
 .more{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none;color:var(--gold)}
 .light .more{color:var(--gold-text)}
 /* product stack: panels alternate forest green and cream (the site colours); "What business" is the last one */
-.p-pos{background:var(--forest)}.p-kiosk{background:var(--cream)}.p-doc{background:var(--forest)}.p-track{background:var(--cream)}.p-coop{background:var(--forest)}.p-vo{background:var(--cream)}
+.p-coop{background:#123D2A}.p-pos{background:#F7E7A1}.p-kiosk{background:#F6CAD7}.p-doc{background:#141E40}.p-track{background:#D5E5F4}
 .stack>.sec.light .who,.stack>.sec.light .more{color:var(--ink)}
 .stack>.sec.light .line{color:rgba(14,20,17,.68)}
 .stack>.sec.dark .line{color:rgba(246,243,234,.72)}
@@ -383,8 +383,23 @@ h1,h2,h3,p{margin:0}
   </section>
 
   <div class="stack" data-stack>
-  <!-- 1 · POS -->
-  <section id="work" class="sec dark p-pos">
+  <!-- 1 · Cooperative OS -->
+  <section id="work" class="sec dark p-coop">
+    <div class="wrap">
+      <p class="who">Fresh Crops Coop · La Trinidad</p>
+      <h2 class="title">Cooperative OS.</h2>
+      <p class="line">Members, savings, loans and reports. One screen.</p>
+      <div class="stage"><div class="scene c-coop">
+        <div class="monitor"><div class="scr"><img src="assets/img/coop-dash.webp" width="1800" height="1125" alt="Fresh Crops Coop's management system on a black desktop PC (sample data)" loading="lazy"></div><div class="neck"></div><div class="foot"></div></div>
+        <div class="tower" aria-hidden="true"><div class="side"></div><div class="front"></div></div>
+        <div class="glow"></div>
+      </div></div>
+      <a class="more" href="work/fresh-crops.html">See the build →</a>
+    </div>
+  </section>
+
+  <!-- 2 · POS -->
+  <section class="sec light p-pos">
     <div class="wrap">
       <p class="who">Snack Stop · La Trinidad</p>
       <h2 class="title">Custom-built POS.</h2>
@@ -398,7 +413,7 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 2 · Kiosk -->
+  <!-- 3 · Kiosk -->
   <section class="sec light p-kiosk">
     <div class="wrap">
       <p class="who">ACA Laundry · La Trinidad</p>
@@ -412,7 +427,7 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 3 · Document generator -->
+  <!-- 4 · Document generator -->
   <section class="sec dark p-doc">
     <div class="wrap">
       <p class="who">CCDC Registrar · La Trinidad</p>
@@ -427,7 +442,7 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 4 · Client tracker -->
+  <!-- 5 · Client tracker -->
   <section class="sec light p-track">
     <div class="wrap">
       <p class="who">Garcia Accounting · La Trinidad</p>
@@ -439,34 +454,6 @@ h1,h2,h3,p{margin:0}
         <div class="glow"></div>
       </div></div>
       <a class="more" href="work/garcia.html">See the build →</a>
-    </div>
-  </section>
-
-  <!-- 5 · Co-op management system -->
-  <section class="sec dark p-coop">
-    <div class="wrap">
-      <p class="who">Fresh Crops Coop · La Trinidad</p>
-      <h2 class="title">Co-op command center.</h2>
-      <p class="line">Members, savings, loans and reports. One screen.</p>
-      <div class="stage"><div class="scene c-coop">
-        <div class="monitor"><div class="scr"><img src="assets/img/coop-dash.webp" width="1800" height="1125" alt="Fresh Crops Coop's management system on a black desktop PC (sample data)" loading="lazy"></div><div class="neck"></div><div class="foot"></div></div>
-        <div class="tower" aria-hidden="true"><div class="side"></div><div class="front"></div></div>
-        <div class="glow"></div>
-      </div></div>
-      <a class="more" href="work/fresh-crops.html">See the build →</a>
-    </div>
-  </section>
-
-  <!-- 6 · Virtual office -->
-  <section class="sec light p-vo">
-    <div class="wrap">
-      <p class="who">Developer · Baguio City</p>
-      <h2 class="title">Virtual office.</h2>
-      <p class="line">AI agents at their desks. Every job tracked.</p>
-      <div class="stage"><div class="scene c-vo">
-        <div class="monitor"><div class="scr"><img src="assets/img/vo-office.webp" width="1800" height="1125" alt="The virtual office on a desktop monitor" loading="lazy"></div><div class="neck"></div><div class="foot"></div></div>
-      </div></div>
-      <a class="more" href="work/virtual-office.html">See the build →</a>
     </div>
   </section>
 
@@ -554,7 +541,7 @@ if (!(c && (c.saveData || /2g/.test(c.effectiveType || '')))) import('./assets/j
 <script src="assets/js/iso.js"></script>
 <script>ISO.mount();</script>
 <script src="assets/js/showcase.js"></script>
-<script src="assets/js/biz.js?v=10"></script>
+<script src="assets/js/biz.js?v=11"></script>
 <script src="assets/js/clients.js?v=4"></script>
 <script>
 // Products stack: on PC every panel stops at the top edge; on phones a panel taller than the screen scrolls until its bottom shows, then the next one slides over it.
