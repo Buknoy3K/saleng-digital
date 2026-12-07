@@ -5,12 +5,12 @@
   const root = document.querySelector('[data-tm]');
   if (!root) return;
   const T = [
-    { k: 'snack', name: 'Rena Tilado', role: 'Proprietor, Snackstop Milkshake Station', where: 'La Trinidad, Benguet', url: 'work/doc-rena.html',
+    { k: 'snack', name: 'Rena Tilado', role: 'Proprietor, Snackstop Milkshake Station', where: 'La Trinidad, Benguet', url: 'work/snack-stop.html',
       pull: 'A point of sale I can monitor remotely is a huge advantage.',
       body: ['Having a point of sale system that I can monitor remotely is a <b>huge advantage</b> for me and my staffs as well.',
         'Keeping track of my sales record was always a dilemma. I work with 3 staffs, I seldomly visit our shop during my busy days at work. My staff would always write me sales report daily and manually.',
         'It is very user-friendly that even my 10-yr old daughter can operate. The receipt printing function is also exceptional! It also includes graphs and tally of my daily, weekly, and even monthly sales. For a small business like Snackstop, the system is perfect!'] },
-    { k: 'laundry', name: 'ACA Laundry', role: 'Owner, ACA Laundry', where: 'La Trinidad, Benguet', url: 'work/auntie-analyn.html',
+    { k: 'laundry', name: 'ACA Laundry', role: 'Owner, ACA Laundry', where: 'La Trinidad, Benguet', url: 'work/aca-laundry.html',
       pull: 'Less hassle for me and my staff.',
       body: ['Before, I need to write all the laundry in a notebook and sometimes I forget to update the customer.',
         'Now we have this self-service kiosk where all the laundry is being tracked, and it also sends an <b>automatic text message</b> to the customer when there is an update on their laundry.',

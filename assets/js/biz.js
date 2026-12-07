@@ -1,29 +1,29 @@
 /* Saleng Digital: business types.
-   One home for the 10 business types, our builds for each, the little 3D models (with their looping
-   animations), and the business page (business.html?type=food). Used by index.html and business.html. */
+   One home for the 4 audience types, our builds for each, the little 3D models (with their looping
+   animations), and the business page (business.html?type=coop). Used by index.html and business.html. */
 (function () {
   const C = { fog: '#f0ece0', soft: '#c3c8bd', pine: '#1b4430', pine2: '#2f6b4c', night: '#10251b', ink: '#0b1b12',
     resin: '#e3a42b', ember: '#d12a38', flame: '#ff7a3d', wood: '#8a5a2b', bark: '#5a3a1c' };
 
   // ── our real builds ──
   const BUILDS = {
-    snack:   { kind: 'Snack stop', name: 'Snack Stop POS', what: 'POS + live owner view on her phone', res: 'She sees every sale as it happens, 9 km away.', img: 'assets/img/pos.webp', url: 'work/doc-rena.html', where: 'La Trinidad, Benguet' },
-    laundry: { kind: 'Laundry shop', name: 'ACA Laundry Kiosk', what: 'Customer and order kiosk', res: 'No more lost clothes. Every sale tracked.', img: 'assets/img/kiosk-orders.webp', url: 'work/auntie-analyn.html', where: 'La Trinidad, Benguet' },
-    ccdc:    { kind: "Registrar's office", name: 'CCDC Document Generator', what: "Registrar's office documents", res: '10 to 30 minutes per document. Now seconds.', img: 'assets/img/docgen.webp', url: 'work/ccdc.html', where: 'La Trinidad, Benguet' },
-    garcia:  { kind: 'Accounting firm', name: 'Garcia Accounting Tracker', what: 'BIR deadline tracker', res: "Every client's BIR deadlines in one place.", img: 'assets/img/garcia.webp', url: 'work/garcia.html', where: 'La Trinidad, Benguet' },
+    snack:   { kind: 'Snack stop', name: 'Snack Stop POS', what: 'POS + live owner view on her phone', res: 'She sees every sale as it happens, 9 km away.', img: 'assets/img/pos.webp', url: 'work/snack-stop.html', where: 'La Trinidad, Benguet' },
+    laundry: { kind: 'Laundry shop', name: 'ACA Laundry Kiosk', what: 'Customer and order kiosk', res: 'No more lost clothes. Every sale tracked.', img: 'assets/img/kiosk-orders.webp', url: 'work/aca-laundry.html', where: 'La Trinidad, Benguet' },
+    ccdc:    { kind: 'School registrar', name: 'CCDC Registrar system', what: "Registrar's office documents", res: 'Up to 30 minutes a document. Now seconds.', img: 'assets/img/docgen.webp', url: 'work/ccdc.html', where: 'La Trinidad, Benguet' },
+    garcia:  { kind: 'Accounting office', name: 'Garcia client deadline tracker', what: 'Client and deadline tracker', res: "Every client's filing deadlines in one place.", img: 'assets/img/garcia.webp', url: 'work/garcia.html', where: 'La Trinidad, Benguet' },
     vo:      { kind: 'Developer', name: 'Virtual Office', what: 'AI agents at their desks', res: 'Every job started, stored and tracked in one place.', img: 'assets/img/vo-office.webp', url: 'work/virtual-office.html', where: 'Baguio City, Benguet' },
     coop:    { kind: 'Cooperative', name: 'Fresh Crops Coop System', what: 'Members, savings, loans and reports', res: 'The whole co-op on one screen.', img: 'assets/img/coop-dash.webp', url: 'work/fresh-crops.html', where: 'La Trinidad, Benguet' },
   };
 
-  // ── the 6 business types: description, builds made for it, closest builds when there are none, ideas ──
+  // ── the 4 audience types: one line, builds made for it, closest builds, the named systems we offer ──
   const CATS = [
-    { id: 'retail', name: 'Retail and hospitality', short: 'Retail', desc: 'Shops, retail, restaurants, cafés, hotels, and lodging.', ex: ['shops', 'retail', 'restaurants', 'cafés', 'hotels', 'lodging'], builds: ['snack'], near: [], ideas: ['A POS with receipt printer', 'Stock that counts itself down', 'Sales live on your phone', 'Bookings and room status'] },
-    { id: 'services', name: 'Services', short: 'Services', desc: 'Auto shops, accounting and law firms, and service providers.', ex: ['auto shops', 'accounting firms', 'law firms', 'laundries', 'service providers'], builds: ['laundry', 'garcia'], near: [], ideas: ['Order or job-ticket kiosk', 'Client deadline tracker', 'Customer records', 'Billing and receipts'] },
-    { id: 'health', name: 'Health and education', short: 'Health', desc: 'Clinics, pharmacies, schools, universities.', ex: ['clinics', 'pharmacies', 'schools', 'universities'], builds: ['ccdc'], near: [], ideas: ['Document and certificate generator', 'Patient or student records', 'Appointments and queue', 'Fees and payments'] },
-    { id: 'make', name: 'Manufacturing and trade', short: 'Trade', desc: 'Manufacturers, wholesalers, distributors, suppliers.', ex: ['manufacturers', 'wholesalers', 'distributors', 'suppliers'], builds: [], near: ['snack', 'garcia'], ideas: ['Inventory and orders', 'Delivery tracking', 'Supplier records', 'Quotes and invoices'] },
-    { id: 'org', name: 'Organizations and institutions', short: 'Orgs', desc: 'Cooperatives, NGOs, government offices.', ex: ['cooperatives', 'NGOs', 'government offices'], builds: ['coop'], near: ['ccdc', 'garcia'], ideas: ['Member records and shares', 'Loans and dues', 'Documents and permits', 'Reports for the board'] },
-    { id: 'other', name: 'Something else', short: 'Yours', desc: "For anything that doesn't fit the categories above.", ex: ['tell us about your business'], builds: [], near: ['snack', 'laundry', 'ccdc', 'garcia'], ideas: ['Tell us what slows you down', 'We visit for a free audit', 'We build around how you work'] },
+    { id: 'coop', name: 'Cooperative systems', short: 'Co-ops', line: 'Members, shares and loans in one record.', builds: ['coop'], near: [], ideas: ['Loan Tracker', 'Member Portal', 'CDA Reports Kit'] },
+    { id: 'school', name: 'School registrar systems', short: 'Schools', line: 'Student records and documents, out in seconds.', builds: ['ccdc'], near: [], ideas: ['Registrar Suite', 'Billing & Collections', 'Enrollment'] },
+    { id: 'office', name: 'Systems for offices and LGUs', short: 'Offices', line: 'Every request logged. Every file findable.', builds: ['garcia'], near: [], ideas: ['Request & Certificate Desk', 'Records Search', 'Kiosk Front Desk'] },
+    { id: 'small', name: 'Systems for small businesses', short: 'Shops', line: 'Sales and orders, tracked from your phone.', builds: ['snack', 'laundry'], near: [], ideas: ['POS', 'Kiosk', 'Trackers'] },
   ];
+  // old business.html?type= links (before Dec 2026) go to the closest new type
+  const OLD = { retail: 'small', services: 'small', make: 'small', other: 'small', health: 'school', org: 'coop' };
   const live = c => c.builds.filter(k => !BUILDS[k].wip).length;
 
   /* ── models ──
@@ -34,7 +34,7 @@
      spin = [cu, cv, seconds] turns a mark around a point on its face (the laundry drum) */
   const slab = { t: 'box', p: [0, 0, 0], s: [6, .4, 6], c: C.pine };
   const M = {
-    retail: [slab,
+    small: [slab,
       { t: 'box', p: [1, .4, 1], s: [4, 3, 4], c: C.fog },
       { t: 'dec', f: 'R', X: 5, u: 1.6, v: 1.4, w: 2.8, h: 1.2, c: C.resin, g: 'win' },
       { t: 'dec', f: 'R', X: 5, u: 1.6, v: 1.1, w: 2.8, h: .3, c: C.wood },
@@ -43,7 +43,7 @@
       { t: 'box', p: [1, 2.5, 5], s: [4, .25, .9], c: C.resin },
       { t: 'box', p: [1.5, 3.85, 4.2], s: [3, 1, .25], c: C.resin, g: 'sign' },
     ],
-    services: [slab,
+    office: [slab,
       { t: 'box', p: [1.2, .4, .9], s: [3.4, .5, 2.4], c: C.fog },
       { t: 'box', p: [1.3, .9, 1], s: [3.2, .3, 2.2], c: C.soft },
       { t: 'box', p: [1.6, 1.2, 1.2], s: [2.6, .12, 1.8], c: C.fog, g: 'sheet' },
@@ -53,32 +53,15 @@
       { t: 'dec', f: 'L', Z: 5.1, u: 1, v: 1.6, w: 4, h: .12, c: C.bark, g: 'case' },
       { t: 'box', p: [2.3, 3, 4], s: [1.4, .55, .45], c: C.bark, g: 'case' },
     ],
-    health: [slab,
+    school: [slab,
       { t: 'box', p: [1, .4, 1.2], s: [4, .7, 3.4], c: C.ember },
       { t: 'box', p: [1.2, 1.1, 1.3], s: [3.7, .7, 3.2], c: C.resin },
       { t: 'box', p: [1, 1.8, 1.2], s: [4, .7, 3.4], c: C.fog },
       { t: 'cyl', p: [3, 2.5, 2.9], r: 1.1, h: .6, c: C.ink, g: 'cap' },
       { t: 'box', p: [1.4, 3.1, 1.3], s: [3.2, .25, 3.2], c: C.ink, g: 'cap' },
       { t: 'box', p: [4.45, 2.3, 4.3], s: [.15, 1, .15], c: C.resin, g: 'cap' },
-      { t: 'box', p: [4.15, .4, 5.05], s: [.18, .5, .18], c: C.soft, g: 'plus' },
-      { t: 'box', p: [3.7, .9, 5.05], s: [1.6, 1.6, .2], c: C.fog, g: 'plus' },
-      { t: 'dec', f: 'L', Z: 5.25, u: 4.25, v: 1.15, w: .5, h: 1.1, c: C.ember, g: 'plus' },
-      { t: 'dec', f: 'L', Z: 5.25, u: 3.95, v: 1.45, w: 1.1, h: .5, c: C.ember, g: 'plus' },
     ],
-    make: [slab,
-      { t: 'box', p: [.7, .4, .7], s: [2.3, 2.3, 2.3], c: C.wood },
-      { t: 'dec', f: 'R', X: 3, u: .7, v: 1.4, w: 2.3, h: .2, c: C.bark },
-      { t: 'dec', f: 'L', Z: 3, u: .7, v: 1.4, w: 2.3, h: .2, c: C.bark },
-      { t: 'box', p: [3.3, .4, .7], s: [2, 2, 2], c: C.wood },
-      { t: 'dec', f: 'L', Z: 2.7, u: 3.3, v: 1.3, w: 2, h: .2, c: C.bark },
-      { t: 'cyl', p: [1.85, 2.7, 1.85], r: .85, h: .35, c: C.fog },
-      { t: 'cyl', p: [1.85, 2.7, 1.85], r: .3, h: .4, c: C.soft },
-      { t: 'box', p: [.8, .4, 3.5], s: [1.8, 1.2, 1.8], c: C.resin },
-      { t: 'box', p: [3.2, .4, 3.3], s: [2.2, 1.4, 2.2], c: C.ember },
-      { t: 'dec', f: 'L', Z: 5.5, u: 3.2, v: 1.1, w: 2.2, h: .2, c: C.fog },
-      { t: 'box', p: [3.7, 1.8, 3.8], s: [1.2, .9, 1.2], c: C.resin, g: 'drop' },
-    ],
-    org: [slab,
+    coop: [slab,
       { t: 'cyl', p: [3, .4, 1.5], r: .65, h: 1.5, c: C.resin, g: 'p1' },
       { t: 'sph', p: [3, 2.45, 1.5], r: .55, c: C.resin, g: 'p1' },
       { t: 'cyl', p: [3, .4, 3.2], r: 1.1, h: .8, c: C.fog },
@@ -87,26 +70,16 @@
       { t: 'cyl', p: [4.5, .4, 4.3], r: .65, h: 1.5, c: C.flame, g: 'p3' },
       { t: 'sph', p: [4.5, 2.45, 4.3], r: .55, c: C.flame, g: 'p3' },
     ],
-    other: [slab,
-      { t: 'box', p: [.8, .4, .8], s: [1.9, 1.9, 1.9], c: C.ember },
-      { t: 'box', p: [3.3, .4, .8], s: [1.9, 1.9, 1.9], c: C.fog },
-      { t: 'box', p: [.8, .4, 3.3], s: [1.9, 1.9, 1.9], c: C.resin },
-      { t: 'box', p: [1.8, 2.3, 1.8], s: [1.9, 1.9, 1.9], c: C.wood },
-      { t: 'cyl', p: [2.75, 4.2, 2.75], r: .7, h: 1, c: C.fog, g: 'top' },
-      { t: 'box', p: [3.6, .4, 3.6], s: [1.2, 1.2, 1.2], c: C.pine2, g: 'blk' },
-    ],
   };
 
   /* ── the loops: what each animation group does ──
      bob: up and down · rise: steam floating up and fading · blink: a light dimming
      sway: rocking around a point · pulse: a heartbeat · drop: a box falling onto the pile */
   const A = {
-    retail: { sign: ['bob', 2.4, 0, .3], win: ['blink', 3.2, 0] },
-    services: { case: ['bob', 1.8, 0, .35], sheet: ['bob', 1.8, .4, .5] },
-    health: { cap: ['bob', 2.2, 0, .35], plus: ['pulse', 1.5, 0, 0, [4.5, 1.7, 5.15]] },
-    make: { drop: ['drop', 2.6, 0] },
-    org: { p1: ['bob', 1.6, 0, .35], p2: ['bob', 1.6, .5, .35], p3: ['bob', 1.6, 1, .35] },
-    other: { top: ['bob', 2, 0, .45], blk: ['bob', 2, .7, .3] },
+    small: { sign: ['bob', 2.4, 0, .3], win: ['blink', 3.2, 0] },
+    office: { case: ['bob', 1.8, 0, .35], sheet: ['bob', 1.8, .4, .5] },
+    school: { cap: ['bob', 2.2, 0, .35] },
+    coop: { p1: ['bob', 1.6, 0, .35], p2: ['bob', 1.6, .5, .35], p3: ['bob', 1.6, 1, .35] },
   };
 
   // ── isometric SVG drawing ──
@@ -162,12 +135,10 @@
 
   // ── small flat icons, for the "other business types" links on the business page ──
   const I = {
-    retail: '<path d="M8 20h32v20H8z"/><path d="M6 12h36l-2 8H8z"/><path d="M20 40V28h8v12"/>',
-    services: '<rect x="6" y="16" width="36" height="24" rx="3"/><path d="M18 16v-5h12v5M6 27h36"/>',
-    health: '<path d="M24 41s-16-9-16-21a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 21-16 21z"/><path d="M24 20v10M19 25h10"/>',
-    make: '<circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/>',
-    org: '<circle cx="24" cy="15" r="5"/><circle cx="11" cy="20" r="4"/><circle cx="37" cy="20" r="4"/><path d="M15 40v-6a9 9 0 0 1 18 0v6M4 38v-3a7 7 0 0 1 9-6M44 38v-3a7 7 0 0 0-9-6"/>',
-    other: '<path d="M18 18a6 6 0 1 1 9 5c-2 1-3 2-3 5"/><circle cx="24" cy="35" r="1.5" fill="currentColor"/><rect x="6" y="6" width="36" height="36" rx="10"/>',
+    small: '<path d="M8 20h32v20H8z"/><path d="M6 12h36l-2 8H8z"/><path d="M20 40V28h8v12"/>',
+    office: '<rect x="6" y="16" width="36" height="24" rx="3"/><path d="M18 16v-5h12v5M6 27h36"/>',
+    school: '<path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22M44 18v12"/>',
+    coop: '<circle cx="24" cy="15" r="5"/><circle cx="11" cy="20" r="4"/><circle cx="37" cy="20" r="4"/><path d="M15 40v-6a9 9 0 0 1 18 0v6M4 38v-3a7 7 0 0 1 9-6M44 38v-3a7 7 0 0 0-9-6"/>',
   };
   const icon = id => `<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[id]}</svg>`;
 
@@ -189,8 +160,10 @@
   // ── business page ──
   const page = document.querySelector('[data-bizpage]');
   if (page) {
-    const want = new URLSearchParams(location.search).get('type');
-    const c = CATS.find(x => x.id === want) || CATS[CATS.length - 1];
+    const q = new URLSearchParams(location.search);
+    let want = q.get('type');
+    if (Object.hasOwn(OLD, want)) { want = OLD[want]; q.set('type', want); history.replaceState(null, '', '?' + q + location.hash); }
+    const c = CATS.find(x => x.id === want) || CATS[0];
     const $ = id => document.getElementById(id);
     document.title = c.name + ' · Saleng Digital';
     const row = k => {
@@ -201,12 +174,12 @@
     };
     const rows = ks => `<ul class="rows" style="border-top:0">${ks.map(row).join('')}</ul>`;
     $('bpName').innerHTML = `<span>${c.short}</span>`;
-    $('bpLead').textContent = c.name;
+    $('bpLead').textContent = c.name + ' · ' + c.line;
     mount($('bpModel'), c.id);
     $('bpBuilt').innerHTML = c.builds.length
       ? `<h2 class="bp-h">Built <span>for you</span></h2>${rows(c.builds)}`
-      : `<h2 class="bp-h">${c.id === 'other' ? 'Tell us <span>what you run</span>' : 'Not built <span>yet</span>'}</h2>
-         <div class="bp-empty"><p>${c.id === 'other' ? 'Your day, our build.' : 'You could be the first.'}</p><a class="btn amber" href="index.html#contact">Book a free audit <i data-arrow></i></a></div>
+      : `<h2 class="bp-h">Not built <span>yet</span></h2>
+         <div class="bp-empty"><p>You could be the first.</p><a class="btn amber" href="index.html#contact">Book a process audit <i data-arrow></i></a></div>
          ${c.near.length ? rows(c.near) : ''}`;
     $('bpIdeas').innerHTML = c.ideas.map(t => `<li>${t}</li>`).join('');
     $('bpOthers').innerHTML = CATS.filter(x => x.id !== c.id).map(x => `<a href="business.html?type=${x.id}">${icon(x.id)}${x.short}</a>`).join('');

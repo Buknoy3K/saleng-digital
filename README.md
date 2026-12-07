@@ -10,16 +10,17 @@ Everything is on one long home page (`index.html`). The menu scrolls to each sec
 | Section | What's in it |
 | --- | --- |
 | `#top` Home | Giant SALENG, the definition, the "small system" line, client chips |
-| `#services` | By business type (tabs: shops, laundries, offices, firms, something else) + Audit / Build / Support |
+| `#services` | Who we build for: Cooperatives, Schools, Offices & LGUs, Small businesses (`assets/js/biz.js`, also drives `business.html?type=`) |
 | `#work` | One row per client, with a screenshot that follows the cursor |
-| `#pricing` | Spark / Flame / Bonfire + Care Plan + what every package includes |
+| `#pricing` | Business / Institutions toggle; prices live in `assets/js/pricing.js` |
 | `#about` | Vision and Mission, built by IT students, Real clients / Built to fit / Always supported |
 | `#contact` | Phone and email, with call / email / copy buttons, service area |
 
-The only other pages are the client stories in `work/` (Snack Stop POS, ACA Laundry Kiosk, CCDC, Garcia). They hold the extra screenshots and photo.
+The only other pages are the client stories in `work/` (fresh-crops, ccdc, garcia, snack-stop, aca-laundry). `work/doc-rena.html` and `work/auntie-analyn.html` are old addresses kept only to forward shared links.
 
 ## Edit
-- **Phone, email, prices, feature counts, survey numbers, Garcia's result**: `assets/js/content.js`. Anything still containing `___` shows with an amber dashed outline. The **Call now** and **Email us** buttons stay off while their value is blank.
+- **Prices**: one commented block marked `PRICES` in the Pricing section of `index.html`.
+- **Phone, email, survey numbers, Garcia's result**: `assets/js/content.js`. Anything still containing `___` shows with an amber dashed outline. The **Call now** and **Email us** buttons stay off while their value is blank.
 - **Menu and footer**: written once in `assets/js/site.js` (the `pages` list).
 - **Colours and fonts**: `assets/css/site.css`, top of the file. They come from the pitch deck.
 - **Images**: `assets/img/`. These are the pitch deck screenshots (demo data only), converted to WebP to keep pages light.

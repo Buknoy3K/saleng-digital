@@ -9,16 +9,7 @@ window.CONTENT = {
   phone: '0907 409 7035',
   email: 'saleng.ph@gmail.com',
 
-  // Pricing · how many features each package covers
-  sparkFeatures: 'Up to 6 features',
-  flameFeatures: 'Up to 12 features',
-
-  // Pricing
-  spark: '₱3,900',
-  flame: '₱6,900',
-  bonfire: 'By quote',
-  care: '₱400',
-
+  // Prices are NOT here: edit them in index.html, in the block marked "PRICES".
 
   // About · our own survey
   surveyCount: '17',
