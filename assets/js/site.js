@@ -18,7 +18,7 @@
   head.innerHTML = `<div class="in nav">
       <a class="wm" href="${root}index.html" aria-label="Saleng Digital home">saleng<b>*</b>digital</a>
       <nav class="links" aria-label="Main">${pages.map(([id, n, h]) => `<a href="${root}${h}"${cur(id)}>${n}</a>`).join('')}</nav>
-      <a class="btn" href="${contact}">Book a process audit</a>
+      <a class="btn" href="${contact}">Book a free audit</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>`;
   const menu = document.createElement('div');
@@ -27,7 +27,7 @@
   menu.innerHTML = `<div class="menu-top"><span class="wm">saleng<b>*</b>digital</span>
       <button class="burger" style="display:grid" aria-label="Close menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <nav aria-label="Menu">${pages.map(([id, n, h], i) => `<a href="${root}${h}"${cur(id)}>${n}<span>0${i + 1}</span></a>`).join('')}</nav>
-    <a class="btn" href="${contact}">Book a process audit ${arrow}</a>`;
+    <a class="btn" href="${contact}">Book a free audit ${arrow}</a>`;
   document.body.prepend(menu);
   document.body.prepend(head);
   const skip = document.createElement('a');

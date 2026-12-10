@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cooperative and school registrar systems · Saleng Digital</title>
-<meta name="description" content="Saleng Digital builds cooperative systems, school registrar systems and records tools for offices and LGUs in La Trinidad, Benguet. Built around how you work.">
+<title>Saleng Digital · Showcase</title>
+<meta name="description" content="Saleng Digital builds small, made-to-fit systems for shops, laundries, offices and firms in the Philippines: point of sale, kiosks, document tools and more. Built by IT students, for real clients.">
 <link rel="canonical" href="https://saleng.digital/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Saleng Digital"><meta property="og:title" content="Cooperative and school registrar systems · Saleng Digital"><meta property="og:description" content="Saleng Digital builds cooperative systems, school registrar systems and records tools for offices and LGUs in La Trinidad, Benguet. Built around how you work."><meta property="og:url" content="https://saleng.digital/"><meta property="og:image" content="https://saleng.digital/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Saleng Digital: Cooperative OS on a desktop PC, sample data"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saleng Digital"><meta property="og:title" content="Saleng Digital · Showcase"><meta property="og:description" content="Saleng Digital builds small, made-to-fit systems for shops, laundries, offices and firms in the Philippines: point of sale, kiosks, document tools and more. Built by IT students, for real clients."><meta property="og:url" content="https://saleng.digital/"><meta property="og:image" content="https://saleng.digital/assets/img/docgen-hero.webp">
 <meta name="theme-color" content="#0F2A1D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F2A1D'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C9A227'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,6 @@ h1,h2,h3,p{margin:0}
 .line{font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--sage);margin-top:14px}
 .light .line{color:var(--moss)}
 .more{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none;color:var(--gold)}
-.sample{order:2;margin-top:28px;padding:4px 10px;border-radius:999px;font:600 .8125rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 1px currentColor;opacity:.75}
 .light .more{color:var(--gold-text)}
 /* product stack: panels alternate forest green and cream (the site colours); "What business" is the last one */
 .p-coop{background:#123D2A}.p-pos{background:#F7E7A1}.p-kiosk{background:#F6CAD7}.p-doc{background:#141E40}.p-track{background:#D5E5F4}
@@ -159,7 +158,7 @@ h1,h2,h3,p{margin:0}
 
 /* types: real 3D models from the live site (biz.js), each tile opens that business's page */
 .types,[data-tm]{--night:#12301f;--night-2:#0b1b12;--fog:#f0ece0;--soft:#c3c8bd;--mute:#8d9488;--resin:#e3a42b;--bark:#5a3a1c;--mono:ui-monospace,Consolas,monospace}
-.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:48px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}
 .type{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 24px;border-radius:24px;background:var(--night);text-decoration:none;color:var(--cream);transition:background .35s}
 .type:hover{background:var(--green)}
 .type .live{order:-1;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(227,164,43,.14);color:var(--resin);font-size:.9rem;font-weight:600}
@@ -169,14 +168,12 @@ h1,h2,h3,p{margin:0}
 .type .m{display:block;width:min(100%,300px);aspect-ratio:1/.78}
 .type .iso{display:block;width:100%;height:100%;transition:transform .6s var(--ease)}
 .type:hover .iso{transform:translateY(-8px) scale(1.05)}
-.type h3{font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;line-height:1.2;letter-spacing:-.015em}
-.type .tl{color:var(--soft);font-size:clamp(.95rem,1.6vw,1.1rem);line-height:1.35;text-align:center;max-width:24ch;text-wrap:balance}
-.type .sys{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.type .sys li{padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(201,162,39,.35);color:var(--cream);font-size:clamp(.8rem,1.3vw,.95rem);line-height:1.3}
-/* phones: 2 per row (2 rows), compact */
-@media (max-width:899px){.types{gap:8px}.type{padding:10px 4px 14px;border-radius:18px}.type .live{font-size:.7rem;padding:3px 8px}.type h3{font-size:1.05rem!important;text-align:center;line-height:1.15}.type .tl{font-size:.85rem}.type .sys li{font-size:.8125rem;padding:3px 8px}.type:not(:has(.live)) .m{margin-top:25px}}
-/* PC: all four types in one row (a bit wider than the page column) */
-@media (min-width:1024px){.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-inline:calc(50% - 50vw / .67 + 48px)}.type{padding:20px 12px 30px;border-radius:26px}.type .live{font-size:1.05rem;padding:7px 14px}.type .m{width:100%}.type h3{font-size:1.6rem!important;text-align:center;letter-spacing:-.015em}.type:not(:has(.live)) .m{margin-top:44px}}
+.type strong{font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;line-height:1.2;letter-spacing:-.015em}
+@media (min-width:900px){.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* phones: 3 per row (2 rows), compact */
+@media (max-width:899px){.types{gap:8px}.type{padding:10px 4px 14px;border-radius:18px}.type .live{font-size:.7rem;padding:3px 8px}.type strong{font-size:.9rem!important;text-align:center;line-height:1.15}.type:not(:has(.live)) .m{margin-top:25px}}
+/* PC: all six business types in one row (a bit wider than the page column), names on one line */
+@media (min-width:1024px){.types{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-inline:calc(50% - 50vw / .67 + 48px)}.type{padding:20px 12px 30px;border-radius:26px}.type .live{font-size:1.05rem;padding:7px 14px}.type .m{width:100%}.type strong{font-size:1.6rem!important;text-align:center;letter-spacing:-.015em}.type:not(:has(.live)) .m{margin-top:44px}}
 @media (prefers-reduced-motion:reduce){.type .iso{transition:none}.type .live i{animation:none}}
 
 /* testimonials: the 3D people (clients.js), tap one to open their words */
@@ -244,33 +241,14 @@ h1,h2,h3,p{margin:0}
 .price.hot p{color:var(--moss)}
 .care{margin-top:24px;color:var(--sage)}
 .care b{color:var(--cream)}
-@media (min-width:900px){.prices{grid-template-columns:repeat(3,1fr)}.prices.two{grid-template-columns:repeat(2,1fr)}}
-.tier{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
-.prices+.tier{margin-top:40px}
-.price strong small{display:block;font-size:1rem;font-weight:600;letter-spacing:0;color:var(--sage);margin-bottom:6px;font-stretch:100%}
+@media (min-width:900px){.prices{grid-template-columns:repeat(3,1fr)}}
 
-/* pricing toggle + cards drawn by assets/js/pricing.js */
-.ptabs{display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(201,162,39,.3);margin-bottom:24px}
-.ptabs button{font:inherit;font-weight:600;color:var(--sage);background:none;border:0;border-radius:999px;min-height:44px;padding:0 24px;cursor:pointer;transition:background .2s,color .2s}
-.ptabs button[aria-selected="true"]{background:var(--gold);color:var(--forest)}
-.ptabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.bk .price.pick{box-shadow:inset 0 0 0 1px var(--gold)}
-.price .tag{position:absolute;top:22px;right:24px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.price strong .per{font-size:1rem;font-weight:600;letter-spacing:0;font-stretch:100%;color:var(--sage);margin-left:.4em}
-.price ul{list-style:none;margin:14px 0 0;padding:0;color:var(--sage)}
-.price li+li{margin-top:4px}
-.pcta{margin-top:28px}
-@media (min-width:1024px){.ptabs button{font-size:1.3rem;min-height:56px;padding:0 30px}.price .tag{font-size:.95rem}}
-@media (max-width:767px){.ptabs{display:flex}.ptabs button{flex:1;padding:0 12px}.price .tag{top:14px;right:18px}}
 /* contact */
 .end{min-height:100svh;display:grid;align-content:center;text-align:center}
 .end .acts{display:grid;gap:12px;justify-content:center;margin-top:36px}
 .end .btn.gold{min-height:64px;font-size:1.2rem;padding:0 34px}
 .end .row{display:flex;gap:12px;justify-content:center}
 .end .meta{margin-top:32px;color:var(--sage)}
-.trust{list-style:none;margin:0 auto clamp(48px,8vw,96px);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;max-width:30rem;color:var(--sage);font-size:1rem;line-height:1.35}
-@media (min-width:768px){.trust{display:flex;max-width:none;justify-content:center;gap:0}.trust li+li::before{content:"·";margin:0 .8em;color:var(--gold)}}
-@media (min-width:1024px){.trust{font-size:1.5rem}.sample{font-size:1.25rem;padding:6px 14px}.tier{font-size:1.1rem}.type .tl{font-size:1.35rem}.type .sys li{font-size:1.05rem;padding:5px 12px}}
 .foot{padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(246,243,234,.1);color:var(--sage);font-size:1rem}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
@@ -292,7 +270,7 @@ h1,h2,h3,p{margin:0}
 .more{font-weight:600}
 .logo{font-weight:800;font-stretch:85%;font-size:1.25rem;letter-spacing:-.02em}
 .btn{font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
-.type h3{font-weight:700;font-stretch:85%;font-size:clamp(1.25rem,2.4vw,1.75rem);letter-spacing:-.02em;line-height:1.05}
+.type strong{font-weight:700;font-stretch:85%;font-size:clamp(1.25rem,2.4vw,1.75rem);letter-spacing:-.02em;line-height:1.05}
 .bstep b{font-size:clamp(5rem,13vw,9.5rem);letter-spacing:-.03em;line-height:.85}
 .bstep h3{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.03em;margin-top:8px}
 .price h3{font-weight:700;font-size:1.5rem;letter-spacing:-.02em}
@@ -316,22 +294,19 @@ h1,h2,h3,p{margin:0}
 @container (orientation:landscape){.intro-poster{top:38%;width:calc(20cqh * 2.4)}}
 .intro-poster.off{opacity:0}
 .intro-copy{position:absolute;left:0;right:0;top:60%;text-align:center;padding:0 20px;pointer-events:none}
-.intro .wm{font-weight:700;font-stretch:80%;font-size:clamp(3rem,9.5vw,7.75rem);line-height:.92;letter-spacing:-.022em}  /* same as the other section titles */
-@media (min-width:1024px){.intro .wm{font-size:calc(clamp(3rem,9.5vw,7.75rem) * .67)}}  /* the section is zoomed back to 100%, the other titles sit at 67% */
+.intro h1{font-weight:700;font-stretch:80%;font-size:clamp(3rem,9.5vw,7.75rem);line-height:.92;letter-spacing:-.022em}  /* same as the other section titles */
+@media (min-width:1024px){.intro h1{font-size:calc(clamp(3rem,9.5vw,7.75rem) * .67)}}  /* the section is zoomed back to 100%, the other titles sit at 67% */
 .intro .w1{color:#17402C}.intro .w2{color:#A8820F}
 .intro .dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:#D12A38;margin:0 .18em;vertical-align:.18em}
 .intro .t2{font-weight:560;font-size:clamp(19px,5vw,25px);line-height:1.2;letter-spacing:-.01em;margin-top:10px}
 .intro .t3{font-size:clamp(15px,4vw,18px);line-height:1.35;color:#5d6b62;margin-top:4px}
-.intro .t2{text-wrap:balance;max-width:22ch;margin-inline:auto}
 .intro-dots{position:absolute;left:0;right:0;top:calc(60% - 34px);display:flex;justify-content:center;gap:8px;pointer-events:none}
 .intro-dots i{width:6px;height:6px;border-radius:3px;background:#0F2A1D;opacity:.18;transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .intro-dots i.on{width:20px;opacity:.85}
 @media (min-aspect-ratio:1/1){.intro-copy{top:62%}.intro-dots{top:calc(62% - 34px)}}
-/* short screens (phone on its side): no room for the 3D, so the words and the button take the screen */
-@media (max-height:560px){.intro canvas,.intro-poster,.intro-dots{display:none}.intro-copy{top:50%;transform:translateY(-50%)}}
 @media (prefers-reduced-motion:no-preference){
   .intro-copy>*{opacity:0;transform:translateY(14px);animation:fade .7s var(--ease) forwards}
-  .intro-copy>:nth-child(2){animation-delay:.1s}.intro-copy>:nth-child(3){animation-delay:.2s}.intro-copy>:nth-child(4){animation-delay:.3s}
+  .intro-copy>:nth-child(2){animation-delay:.1s}.intro-copy>:nth-child(3){animation-delay:.2s}
 }
 
 /* Business types, Pricing, Contact: the "Block by block" look (redesign/3d/blocks.html), plain backgrounds */
@@ -362,7 +337,7 @@ h1,h2,h3,p{margin:0}
 /* phones: smaller titles, tighter sections (one title size everywhere, no full-screen padding) */
 @media (max-width:767px){
   :root{--tp:clamp(2.2rem,10.5vw,2.75rem)}
-  .intro .wm,.sec .title,.bk .cond,.bk.end .cond{font-size:var(--tp);margin-top:6px}
+  .intro h1,.sec .title,.bk .cond,.bk.end .cond{font-size:var(--tp);margin-top:6px}
   .sec{padding-block:56px}
   .stack > .sec[class*="p-"]{min-height:66vh;min-height:66svh;justify-content:flex-start;padding-block:84px 48px}  /* each product fills the screen, content starts near the top */
   .stack .stage{padding-inline:14px}
@@ -401,9 +376,9 @@ h1,h2,h3,p{margin:0}
     <canvas data-hero3d aria-hidden="true"></canvas>
     <div class="intro-dots" data-hero-dots aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <div class="intro-copy">
-      <p class="wm" aria-label="Saleng Digital"><span class="w1">Saleng</span><i class="dot" aria-hidden="true"></i><span class="w2">Digital</span></p>
-      <h1 class="t2">Paper and spreadsheets, replaced by one system.</h1>
-      <p class="t3">Built around how you work.</p>
+      <h1><span class="w1">Saleng</span><i class="dot" aria-hidden="true"></i><span class="w2">Digital</span></h1>
+      <p class="t2">Systems and automations</p>
+      <p class="t3">Built around how you work</p>
     </div>
   </section>
 
@@ -414,7 +389,7 @@ h1,h2,h3,p{margin:0}
       <p class="who">Fresh Crops Coop · La Trinidad</p>
       <h2 class="title">Cooperative OS.</h2>
       <p class="line">Members, savings, loans and reports. One screen.</p>
-      <div class="stage"><span class="sample">Sample data</span><div class="scene c-coop">
+      <div class="stage"><div class="scene c-coop">
         <div class="monitor"><div class="scr"><img src="assets/img/coop-dash.webp" width="1800" height="1125" alt="Fresh Crops Coop's management system on a black desktop PC (sample data)" loading="lazy"></div><div class="neck"></div><div class="foot"></div></div>
         <div class="tower" aria-hidden="true"><div class="side"></div><div class="front"></div></div>
         <div class="glow"></div>
@@ -423,14 +398,43 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 2 · Registrar system (CCDC) -->
+  <!-- 2 · POS -->
+  <section class="sec light p-pos">
+    <div class="wrap">
+      <p class="who">Snack Stop · La Trinidad</p>
+      <h2 class="title">Custom-built POS.</h2>
+      <p class="line">Sell at the counter. See sales on your phone.</p>
+      <div class="stage"><div class="scene c-pos">
+        <div class="tablet"><div class="scr"><img src="assets/img/pos.webp" width="1800" height="1125" alt="Snack Stop's cash register on a tablet" loading="lazy"></div></div>
+        <div class="phone"><div class="scr"><img src="assets/img/snack-today.webp" width="600" height="1298" alt="Owner's phone: sales today ₱710" loading="lazy"></div></div>
+        <div class="glow"></div>
+      </div></div>
+      <a class="more" href="work/doc-rena.html">See the build →</a>
+    </div>
+  </section>
+
+  <!-- 3 · Kiosk -->
+  <section class="sec light p-kiosk">
+    <div class="wrap">
+      <p class="who">ACA Laundry · La Trinidad</p>
+      <h2 class="title">Self-service kiosk.</h2>
+      <p class="line">Customers order. They get a text when it's ready.</p>
+      <div class="stage"><div class="scene c-kiosk">
+        <div class="kiosk"><div class="cab"><div class="sign">Laundry</div><div class="scr"><img src="assets/img/kiosk.webp" width="1200" height="1800" alt="ACA Laundry's order kiosk" loading="lazy"></div><div class="chin"></div></div><div class="post"></div><div class="plate"></div></div>
+        <div class="sms" aria-hidden="true"><b>ACA Laundry</b>Hi Rose! Your laundry is ready for pickup.</div>
+      </div></div>
+      <a class="more" href="work/auntie-analyn.html">See the build →</a>
+    </div>
+  </section>
+
+  <!-- 4 · Document generator -->
   <section class="sec dark p-doc">
     <div class="wrap">
-      <p class="who">CCDC · School registrar · La Trinidad</p>
-      <h2 class="title">Registrar system.</h2>
-      <p class="line">Up to 30 minutes a document. Now, seconds.</p>
-      <div class="stage"><span class="sample">Sample data</span><div class="scene c-doc">
-        <div class="laptop"><div class="lid"><div class="scr"><img src="assets/img/docgen.webp" width="1800" height="1125" alt="CCDC's registrar system on a laptop (sample data)" loading="lazy"></div></div><div class="base"></div></div>
+      <p class="who">CCDC Registrar · La Trinidad</p>
+      <h2 class="title">Document generator.</h2>
+      <p class="line">Half an hour of typing. Now, seconds.</p>
+      <div class="stage"><div class="scene c-doc">
+        <div class="laptop"><div class="lid"><div class="scr"><img src="assets/img/docgen.webp" width="1800" height="1125" alt="CCDC's document generator on a laptop" loading="lazy"></div></div><div class="base"></div></div>
         <div class="paper"><img src="assets/img/ccdc-doc-coe.webp" width="513" height="554" alt="A generated Certificate of Enrollment (sample data)" loading="lazy"></div>
         <div class="glow"></div>
       </div></div>
@@ -438,59 +442,32 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 3 · Deadline tracker (Garcia) -->
+  <!-- 5 · Client tracker -->
   <section class="sec light p-track">
     <div class="wrap">
       <p class="who">Garcia Accounting · La Trinidad</p>
-      <h2 class="title">Deadline tracker.</h2>
-      <p class="line">Every client. Every filing deadline. One place.</p>
-      <div class="stage"><span class="sample">Sample data</span><div class="scene c-track">
-        <div class="laptop"><div class="lid"><div class="scr"><img src="assets/img/garcia.webp" width="1800" height="1125" alt="Garcia Accounting's client deadline tracker on a laptop (sample data)" loading="lazy"></div></div><div class="base"></div></div>
-        <div class="phone"><div class="scr"><img src="assets/img/garcia-phone.webp" width="600" height="1298" alt="The same tracker on a phone (sample data)" loading="lazy"></div></div>
+      <h2 class="title">Client tracker.</h2>
+      <p class="line">Every client. Every deadline. One place.</p>
+      <div class="stage"><div class="scene c-track">
+        <div class="laptop"><div class="lid"><div class="scr"><img src="assets/img/garcia.webp" width="1800" height="1125" alt="Garcia Accounting's client tracker on a laptop" loading="lazy"></div></div><div class="base"></div></div>
+        <div class="phone"><div class="scr"><img src="assets/img/garcia-phone.webp" width="600" height="1298" alt="The same tracker on a phone" loading="lazy"></div></div>
         <div class="glow"></div>
       </div></div>
       <a class="more" href="work/garcia.html">See the build →</a>
     </div>
   </section>
 
-  <!-- 4 · POS (Snack Stop) -->
-  <section class="sec light p-pos">
-    <div class="wrap">
-      <p class="who">Snack Stop · La Trinidad</p>
-      <h2 class="title">Custom-built POS.</h2>
-      <p class="line">Sell at the counter. See sales on your phone.</p>
-      <div class="stage"><span class="sample">Sample data</span><div class="scene c-pos">
-        <div class="tablet"><div class="scr"><img src="assets/img/pos.webp" width="1800" height="1125" alt="Snack Stop's point of sale on a tablet (sample data)" loading="lazy"></div></div>
-        <div class="phone"><div class="scr"><img src="assets/img/snack-today.webp" width="600" height="1298" alt="Owner's phone: sales today (sample data)" loading="lazy"></div></div>
-        <div class="glow"></div>
-      </div></div>
-      <a class="more" href="work/snack-stop.html">See the build →</a>
-    </div>
-  </section>
-
-  <!-- 5 · Kiosk (ACA Laundry) -->
-  <section class="sec light p-kiosk">
-    <div class="wrap">
-      <p class="who">ACA Laundry · La Trinidad</p>
-      <h2 class="title">Self-service kiosk.</h2>
-      <p class="line">Customers order. They get a text when it's ready.</p>
-      <div class="stage"><span class="sample">Sample data</span><div class="scene c-kiosk">
-        <div class="kiosk"><div class="cab"><div class="sign">Laundry</div><div class="scr"><img src="assets/img/kiosk.webp" width="1200" height="1800" alt="ACA Laundry's order kiosk (sample data)" loading="lazy"></div><div class="chin"></div></div><div class="post"></div><div class="plate"></div></div>
-        <div class="sms" aria-hidden="true"><b>ACA Laundry</b>Hi Rose! Your laundry is ready for pickup.</div>
-      </div></div>
-      <a class="more" href="work/aca-laundry.html">See the build →</a>
-    </div>
-  </section>
-
   <!-- Business types -->
   <section id="services" class="sec dark bk p-biz">
     <div class="wrap">
-      <div class="sec-h" data-reveal><p class="mono">Every system is custom built</p><h2 class="cond">Cooperative, school and office systems.</h2><p>Tap yours to see what we built.</p></div>
+      <div class="sec-h" data-reveal><p class="mono">Every system is custom built</p><h2 class="cond">What business do you run?</h2><p>Tap yours to see what we built.</p></div>
       <div class="types">
-        <a class="type" href="business.html?type=coop" data-biz="coop" data-reveal><span class="m"></span><h3>Cooperatives</h3><p class="tl">Members, shares and loans in one record.</p><ul class="sys"><li>Loan Tracker</li><li>Member Portal</li><li>CDA Reports Kit</li></ul></a>
-        <a class="type" href="business.html?type=school" data-biz="school" data-reveal><span class="m"></span><h3>Schools</h3><p class="tl">Student records and documents, out in seconds.</p><ul class="sys"><li>Registrar Suite</li><li>Billing &amp; Collections</li><li>Enrollment</li></ul></a>
-        <a class="type" href="business.html?type=office" data-biz="office" data-reveal><span class="m"></span><h3>Offices &amp; LGUs</h3><p class="tl">Every request logged. Every file findable.</p><ul class="sys"><li>Request &amp; Certificate Desk</li><li>Records Search</li><li>Kiosk Front Desk</li></ul></a>
-        <a class="type" href="business.html?type=small" data-biz="small" data-reveal><span class="m"></span><h3>Small businesses</h3><p class="tl">Sales and orders, tracked from your phone.</p><ul class="sys"><li>POS</li><li>Kiosk</li><li>Trackers</li></ul></a>
+        <a class="type" href="business.html?type=retail" data-biz="retail" data-reveal><span class="m"></span><strong>Retail and food</strong></a>
+        <a class="type" href="business.html?type=services" data-biz="services" data-reveal><span class="m"></span><strong>Services</strong></a>
+        <a class="type" href="business.html?type=health" data-biz="health" data-reveal><span class="m"></span><strong>Health and education</strong></a>
+        <a class="type" href="business.html?type=make" data-biz="make" data-reveal><span class="m"></span><strong>Manufacturing and trade</strong></a>
+        <a class="type" href="business.html?type=org" data-biz="org" data-reveal><span class="m"></span><strong>Co-ops and organizations</strong></a>
+        <a class="type" href="business.html?type=other" data-biz="other" data-reveal><span class="m"></span><strong>Something else</strong></a>
       </div>
     </div>
   </section>
@@ -502,8 +479,8 @@ h1,h2,h3,p{margin:0}
     <div class="wrap">
       <h2 class="title" data-reveal>How we build.</h2>
       <div class="build">
-        <div class="bstep" data-reveal><b>01</b><h3>Process audit.</h3><p>We map how you work now.</p></div>
-        <div class="bstep" data-reveal><b>02</b><h3>We build.</h3><p>2–6 weeks. Hardware included.</p></div>
+        <div class="bstep" data-reveal><b>01</b><h3>We visit.</h3><p>Free.</p></div>
+        <div class="bstep" data-reveal><b>02</b><h3>We build.</h3><p>1 to 3 weeks. Hardware included.</p></div>
         <div class="bstep" data-reveal><b>03</b><h3>We support.</h3><p>Direct from the builders.</p></div>
       </div>
     </div>
@@ -513,13 +490,12 @@ h1,h2,h3,p{margin:0}
   <section id="pricing" class="sec dark bk">
     <div class="wrap">
       <div class="sec-h" data-reveal><p class="mono">Pick a size</p><h2 class="cond">Pricing.</h2></div>
-      <!-- Prices are written in assets/js/pricing.js (one block at the top); the cards are drawn into the two panels below. -->
-      <div class="ptabs" role="tablist" aria-label="Pricing">
-        <button type="button" role="tab" id="pt-biz" aria-selected="true" aria-controls="pp-biz">Business</button>
-        <button type="button" role="tab" id="pt-inst" aria-selected="false" aria-controls="pp-inst" tabindex="-1">Institutions</button>
+      <div class="prices">
+        <div class="price" data-reveal><h3>Spark</h3><strong data-count="3900" data-pre="₱">₱3,900</strong><p>Small Workflow</p></div>
+        <div class="price" data-reveal><h3>Flame</h3><strong data-count="6900" data-pre="₱">₱6,900</strong><p>Business System</p></div>
+        <div class="price" data-reveal><h3>Bonfire</h3><strong>By quote</strong><p>Custom Operations</p></div>
       </div>
-      <div id="pp-biz" role="tabpanel" aria-labelledby="pt-biz" data-prices="business"></div>
-      <div id="pp-inst" role="tabpanel" aria-labelledby="pt-inst" data-prices="institutions" hidden></div>
+      <p class="care" data-reveal>Care Plan from <b>₱400/month</b></p>
     </div>
   </section>
 
@@ -534,7 +510,6 @@ h1,h2,h3,p{margin:0}
   <!-- Contact -->
   <section id="contact" class="end dark bk">
     <div class="wrap">
-      <ul class="trust" data-reveal><li>Local support in La Trinidad</li><li>Your data, exportable anytime</li><li>Daily backups</li><li>Privacy-first</li></ul>
       <h2 class="cond" data-reveal>Let's build yours.</h2>
       <div class="acts" data-reveal>
         <a class="btn gold" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us on Messenger</a>
@@ -547,7 +522,7 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 </main>
-<footer class="foot dark"><div class="wrap"><span>Saleng Digital · La Trinidad, Benguet</span><span>Custom systems · La Trinidad, Benguet</span></div></footer>
+<footer class="foot dark"><div class="wrap"><span>Saleng Digital · La Trinidad, Benguet</span><span>Custom systems, built by IT students of La Trinidad</span></div></footer>
 
 <nav class="bar" data-bar aria-label="Contact">
   <a class="btn gold" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us</a>
@@ -566,9 +541,8 @@ if (!(c && (c.saveData || /2g/.test(c.effectiveType || '')))) import('./assets/j
 <script src="assets/js/iso.js"></script>
 <script>ISO.mount();</script>
 <script src="assets/js/showcase.js"></script>
-<script src="assets/js/biz.js?v=12"></script>
-<script src="assets/js/clients.js?v=5"></script>
-<script src="assets/js/pricing.js?v=1"></script>
+<script src="assets/js/biz.js?v=11"></script>
+<script src="assets/js/clients.js?v=4"></script>
 <script>
 // Products stack: on PC every panel stops at the top edge; on phones a panel taller than the screen scrolls until its bottom shows, then the next one slides over it.
 (() => {
