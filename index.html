@@ -37,8 +37,11 @@ h1,h2,h3,p{margin:0}
 .light .line{color:var(--moss)}
 .more{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none;color:var(--gold)}
 .light .more{color:var(--gold-text)}
-/* product stack: panels alternate forest green and cream (the site colours); "What business" is the last one */
-.p-coop{background:#123D2A}.p-pos{background:#F7E7A1}.p-kiosk{background:#F6CAD7}.p-doc{background:#141E40}.p-track{background:#D5E5F4}
+/* two colours + one accent: forest green and cream, gold only for buttons, prices and small labels.
+   Depth: every section is lit softly from the top instead of being one flat colour. */
+.dark{background:radial-gradient(130% 75% at 50% 0%,#1d4733 0%,var(--forest) 62%)}
+.light{background:radial-gradient(130% 75% at 50% 0%,#fffdf8 0%,var(--cream) 62%)}
+/* product stack: panels alternate forest green and cream; "Who we build for" is the last one */
 .stack>.sec.light .who,.stack>.sec.light .more{color:var(--ink)}
 .stack>.sec.light .line{color:rgba(14,20,17,.68)}
 .stack>.sec.dark .line{color:rgba(246,243,234,.72)}
@@ -74,19 +77,7 @@ h1,h2,h3,p{margin:0}
 .monitor .neck{width:13%;height:clamp(34px,7vw,96px);margin:clamp(4px,.6vw,8px) auto 0;background:linear-gradient(90deg,#8d928e,#dfe2de 45%,#9a9f9b)}
 .monitor .foot{width:32%;height:clamp(6px,1vw,12px);margin:0 auto;padding:0;border:0;border-radius:6px 6px 3px 3px;background:linear-gradient(#e2e5e1,#9fa49f);box-shadow:0 30px 40px -20px rgba(0,0,0,.6)}
 
-.kiosk{position:relative}
-.kiosk .cab{background:linear-gradient(90deg,#161a18,#2c312e 50%,#161a18);border-radius:clamp(8px,1.3vw,14px) clamp(8px,1.3vw,14px) clamp(3px,.5vw,6px) clamp(3px,.5vw,6px);padding:clamp(5px,.9vw,10px) clamp(5px,.9vw,10px) 0;box-shadow:var(--edge),0 40px 60px -30px rgba(0,0,0,.6)}
-.kiosk .sign{background:#F6CAD7;color:#3a1a24;font:700 clamp(.42rem,.8vw,.68rem)/1 var(--mono);letter-spacing:.18em;text-align:center;padding:clamp(3px,.5vw,6px) 0;border-radius:3px 3px 0 0;text-transform:uppercase}
-.kiosk .scr{aspect-ratio:2/3;border-radius:0 0 clamp(3px,.5vw,6px) clamp(3px,.5vw,6px);box-shadow:0 0 0 1px #000}
-.kiosk .chin{height:clamp(22px,4vw,48px);display:flex;align-items:center;justify-content:space-between;padding:0 8%}
-.kiosk .chin::before{content:"";width:46%;height:clamp(3px,.5vw,6px);border-radius:3px;background:#050605;box-shadow:0 1px 0 #444}
-.kiosk .chin::after{content:"";width:clamp(7px,1.2vw,14px);aspect-ratio:1;border-radius:50%;background:#7ee2a2;box-shadow:0 0 8px 1px rgba(126,226,162,.6)}
-.kiosk .post{width:22%;height:clamp(40px,7vw,90px);margin:0 auto;background:linear-gradient(90deg,#161a18,#3a403c 45%,#161a18);box-shadow:var(--edge)}
-.kiosk .plate{width:62%;height:clamp(7px,1.2vw,14px);margin:0 auto;border-radius:4px 4px 2px 2px;background:linear-gradient(#3a403c,#121614);box-shadow:var(--edge),0 24px 30px -14px rgba(0,0,0,.6)}
-
 .paper{background:#fff;padding:clamp(4px,.8vw,10px);border-radius:3px;box-shadow:0 30px 50px -24px rgba(0,0,0,.55)}
-.sms{background:#fff;color:#111;border-radius:18px 18px 18px 4px;padding:clamp(8px,1.4vw,16px) clamp(10px,1.8vw,20px);font-size:clamp(.7rem,1.5vw,1.05rem);line-height:1.3;text-align:left;box-shadow:0 30px 50px -24px rgba(0,0,0,.5)}
-.sms b{display:block;font-size:.8em;color:#6b6f6c;font-weight:600;margin-bottom:2px}
 
 /* compositions */
 .c-hero .laptop{width:70%;margin:0 auto}
@@ -95,15 +86,9 @@ h1,h2,h3,p{margin:0}
 .c-pos{--rest:rotateX(6deg)}
 .c-pos .tablet{width:80%;transform:rotateY(-9deg)}
 .c-pos .phone{position:absolute;width:21%;right:2%;bottom:-12%;transform:translateZ(120px) rotateY(-16deg)}
-.c-kiosk{width:min(100%,1000px)}
-.c-kiosk .kiosk{width:31%;margin:0 auto 0 15%}
-.c-kiosk .sms{position:absolute;right:0;top:14%;width:42%;font-size:clamp(.85rem,1.9vw,1.3rem);padding:clamp(12px,1.8vw,22px) clamp(14px,2.2vw,26px);border:1px solid #222;transform:translateZ(90px) rotate(2deg)}
 .c-doc{--rest:rotateX(8deg)}
 .c-doc .laptop{width:78%;margin-left:4%}
 .c-doc .paper{position:absolute;width:30%;right:0;bottom:4%;transform:translateZ(120px) rotate(4deg)}
-.c-track{--rest:rotateX(6deg)}
-.c-track .laptop{width:80%;margin:0 auto}
-.c-track .phone{position:absolute;width:18%;left:1%;bottom:-10%;transform:translateZ(120px) rotateY(14deg)}
 .c-vo .monitor{width:86%;margin:0 auto}
 /* black PC: black monitor + tower (front, glass side drawn as a 3D face) */
 .c-coop{--rest:rotateX(5deg) rotateY(-6deg)}
@@ -118,9 +103,7 @@ h1,h2,h3,p{margin:0}
 
 @media (max-width:640px){
   .c-pos .tablet{width:84%}.c-pos .phone{width:25%;right:1%}
-  .c-kiosk .kiosk{width:40%;margin-left:4%}.c-kiosk .sms{width:54%;right:0;top:12%}
   .c-doc .laptop{width:84%;margin-left:4%}.c-doc .paper{width:34%;right:1%;bottom:-6%}
-  .c-track .laptop{width:86%}.c-track .phone{width:23%;left:1%}
   .c-coop .monitor{width:78%;margin-left:0}.c-coop .tower{width:21%;right:0}
   .hero{min-height:100vh;min-height:100svh;display:grid;align-content:center}
   .c-hero .laptop{width:76%}.c-hero .tablet{width:50%;left:1%}.c-hero .phone{width:19%;right:1%}
@@ -156,72 +139,26 @@ h1,h2,h3,p{margin:0}
 .hero h1{font-size:clamp(2.75rem,8.5vw,6.75rem);font-weight:600;line-height:1.02;letter-spacing:-.045em;max-width:12ch;margin:0 auto}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 
-/* types: real 3D models from the live site (biz.js), each tile opens that business's page */
-.types,[data-tm]{--night:#12301f;--night-2:#0b1b12;--fog:#f0ece0;--soft:#c3c8bd;--mute:#8d9488;--resin:#e3a42b;--bark:#5a3a1c;--mono:ui-monospace,Consolas,monospace}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}
-.type{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 24px;border-radius:24px;background:var(--night);text-decoration:none;color:var(--cream);transition:background .35s}
-.type:hover{background:var(--green)}
-.type .live{order:-1;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(227,164,43,.14);color:var(--resin);font-size:.9rem;font-weight:600}
-.type .live i{width:8px;height:8px;border-radius:50%;background:#5bd38a;box-shadow:0 0 0 0 rgba(91,211,138,.6);animation:livedot 2s infinite}
-.type .live.wip{background:rgba(240,236,224,.08);color:var(--soft)}
-@keyframes livedot{70%{box-shadow:0 0 0 7px rgba(91,211,138,0)}100%{box-shadow:0 0 0 0 rgba(91,211,138,0)}}
-.type .m{display:block;width:min(100%,300px);aspect-ratio:1/.78}
-.type .iso{display:block;width:100%;height:100%;transition:transform .6s var(--ease)}
-.type:hover .iso{transform:translateY(-8px) scale(1.05)}
-.type strong{font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;line-height:1.2;letter-spacing:-.015em}
-@media (min-width:900px){.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* phones: 3 per row (2 rows), compact */
-@media (max-width:899px){.types{gap:8px}.type{padding:10px 4px 14px;border-radius:18px}.type .live{font-size:.7rem;padding:3px 8px}.type strong{font-size:.9rem!important;text-align:center;line-height:1.15}.type:not(:has(.live)) .m{margin-top:25px}}
-/* PC: all six business types in one row (a bit wider than the page column), names on one line */
-@media (min-width:1024px){.types{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-inline:calc(50% - 50vw / .67 + 48px)}.type{padding:20px 12px 30px;border-radius:26px}.type .live{font-size:1.05rem;padding:7px 14px}.type .m{width:100%}.type strong{font-size:1.6rem!important;text-align:center;letter-spacing:-.015em}.type:not(:has(.live)) .m{margin-top:44px}}
-@media (prefers-reduced-motion:reduce){.type .iso{transition:none}.type .live i{animation:none}}
+/* who we build for: three plain rows, no pictures */
+.aud{list-style:none;margin:clamp(36px,5vw,64px) auto 0;padding:0;max-width:900px;text-align:left}
+.aud a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 24px;padding:clamp(20px,2.6vw,30px) 4px;border-top:1px solid rgba(14,20,17,.12);text-decoration:none;transition:padding .35s var(--ease)}
+.aud li:last-child a{border-bottom:1px solid rgba(14,20,17,.12)}
+.aud b{font-weight:700;font-stretch:85%;font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.025em;line-height:1.05}
+.aud span{grid-column:1;color:var(--moss)}
+.aud i{grid-row:1/3;grid-column:2;font-style:normal;font-size:1.6rem;color:var(--gold-text);transition:transform .35s var(--ease)}
+.aud a:hover{padding-left:12px}.aud a:hover i{transform:translateX(6px)}
+.aud-else{margin-top:28px;color:var(--moss)}
+.aud-else a{color:var(--gold-text);font-weight:600}
 
-/* testimonials: the 3D people (clients.js), tap one to open their words */
-.tm .tD-h{color:var(--moss)}
-.tm .tD-p .n{color:var(--ink)}
-.tm .tD-b{background:var(--forest);color:var(--cream)}
-.tm .tD-p:hover .tD-b,.tm .tD-p[aria-expanded="true"] .tD-b{background:var(--resin);color:var(--forest)}
-.tm .tD-in,.tm .tD-notch{background:#fff;box-shadow:0 0 0 1px rgba(14,20,17,.12)}
-[data-tm]{text-align:left;margin-top:0}
-.tm .tD-h{margin:12px 0 24px}
-.fig{display:block;width:100%;height:100%;overflow:visible}
-[data-tm] button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
-[data-tm] blockquote{margin:0}
-[data-tm] blockquote p{color:#2a3a30;font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.6;max-width:62ch}
-[data-tm] blockquote p + p{margin-top:14px}
-[data-tm] blockquote b{color:var(--bark);font-weight:600}
-[data-tm] .q-pull{font-size:clamp(1.5rem,2.6vw,2.25rem)!important;font-weight:600;color:var(--night-2)!important;letter-spacing:-.015em;line-height:1.1!important;margin-bottom:18px}
-[data-tm] .q-pull::before{content:"\201C";color:var(--resin);margin-right:.05em}
-.tm-link{display:inline-flex;gap:8px;align-items:center;color:var(--bark);font-weight:600;margin-top:18px;text-decoration:none}
-.tm-link.wip{color:#5c6559;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
-.tD{position:relative}
-.tD-h{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:8px;text-align:center}
-.tD-stage{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 4%}
-.tD-p{position:relative;display:grid;justify-items:center;padding-top:40px}
-.tD-p .fig{height:clamp(200px,22vw,320px);transition:transform .5s var(--ease)}
-.tD-p .n{height:34px;display:flex;align-items:center;font-size:.8125rem;color:var(--soft);font-weight:600;text-align:center;line-height:1.2}
-.tD-b{position:absolute;top:0;left:50%;transform:translateX(-30%);white-space:nowrap;padding:8px 14px;border-radius:16px 16px 16px 4px;background:var(--fog);color:var(--night-2);font-size:.875rem;font-weight:600;animation:tdBob 2.8s ease-in-out infinite;transition:background .3s}
-.tD-p:nth-child(2) .tD-b{animation-delay:.5s}.tD-p:nth-child(3) .tD-b{animation-delay:1s}.tD-p:nth-child(4) .tD-b{animation-delay:1.5s}
-@keyframes tdBob{50%{margin-top:-6px}}
-.tD-p:hover .fig,.tD-p[aria-expanded="true"] .fig{transform:translateY(-8px) scale(1.04)}
-.tD-p:hover .tD-b,.tD-p[aria-expanded="true"] .tD-b{background:var(--resin)}
-.tD-card{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease),margin .55s var(--ease)}
-.tD-card.open{grid-template-rows:1fr;margin-top:18px}
-.tD-in{overflow:hidden;background:var(--fog);color:var(--night-2);border-radius:24px;padding:0 clamp(22px,4vw,44px);transition:padding .55s var(--ease)}
-.tD-card.open .tD-in{padding-block:clamp(22px,3.5vw,40px)}
-.tD-notch{position:absolute;top:-9px;width:20px;height:20px;margin-left:-10px;background:var(--fog);transform:rotate(45deg);border-radius:3px;opacity:0;transition:opacity .3s,left .4s var(--ease)}
-.tD-card.open .tD-notch{opacity:1}
-.tD-who{margin-bottom:14px}
-.tD-who strong{display:block;font-size:1.25rem}
-.tD-who span{color:#5c6559;font-size:.875rem}
-@media (max-width:760px){
-  .tD-stage{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;padding:0}
-  .tD-p{padding-top:44px}
-  .tD-card{grid-column:1/-1}
-  .tD-p .fig{height:190px}
-  .tD-b{font-size:.75rem;padding:6px 10px;transform:translateX(-50%)}
-}
-@media (prefers-reduced-motion:reduce){.tD-b{animation:none}}
+/* testimonials: three quotes in large type */
+.quotes{display:grid;gap:clamp(36px,4vw,56px);margin-top:clamp(40px,5vw,72px);text-align:left}
+.q{margin:0}
+.q blockquote{margin:0;font-weight:700;font-stretch:85%;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.q blockquote::before{content:"\201C";display:block;font-size:2.4em;line-height:.8;color:var(--gold-text)}
+.q figcaption{margin-top:18px;color:var(--moss);font-size:1rem}
+.q figcaption b{display:block;color:var(--ink)}
+.q figcaption a{color:var(--gold-text);font-weight:600;text-decoration:none}
+@media (min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
 
 /* how we build */
 .build{display:grid;gap:clamp(40px,5vw,24px);margin-top:56px}
@@ -231,17 +168,19 @@ h1,h2,h3,p{margin:0}
 @media (min-width:900px){.build{grid-template-columns:repeat(3,1fr)}}
 
 /* pricing */
-.prices{display:grid;gap:12px;margin-top:48px}
-.price{padding:clamp(28px,3vw,40px) 24px;border-radius:24px;background:var(--green)}
-.price.hot{background:var(--cream);color:var(--ink)}
-.price h3{font-size:1.4rem;font-weight:600}
-.price strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(2.6rem,6vw,3.75rem);font-weight:600;letter-spacing:-.045em;line-height:1.1;margin-top:8px;color:var(--gold)}
-.price.hot strong{color:var(--forest)}
-.price p{color:var(--sage);margin-top:6px}
-.price.hot p{color:var(--moss)}
-.care{margin-top:24px;color:var(--sage)}
-.care b{color:var(--cream)}
-@media (min-width:900px){.prices{grid-template-columns:repeat(3,1fr)}}
+/* two plans side by side, no boxes: a thin line on top, price in gold, kept moderate in size */
+.prices{display:grid;gap:clamp(40px,5vw,72px);text-align:left}
+.plan{padding-top:clamp(22px,2.6vw,30px);border-top:1px solid rgba(246,243,234,.16)}
+.plan .for{font-size:1rem;color:var(--sage)}
+.plan h3{font-weight:700;font-stretch:85%;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.02em;margin-top:6px}
+.plan strong{display:block;margin-top:clamp(18px,2.4vw,28px);font-weight:700;font-stretch:85%;font-variant-numeric:tabular-nums;font-size:clamp(2.4rem,4.4vw,3.4rem);letter-spacing:-.025em;line-height:1;color:var(--gold)}
+.plan .per{display:block;margin-top:8px;color:var(--sage)}
+.plan .from{display:block;font-size:.95rem;font-weight:600;color:var(--sage);margin-top:clamp(18px,2.4vw,28px)}
+.plan .from + strong{margin-top:4px}
+.plan ul{list-style:none;padding:0;margin:18px 0 0;color:var(--sage);display:grid;gap:6px}
+.plan ul b{color:var(--cream);font-weight:600}
+@media (min-width:900px){.prices{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:899px){.plan .pad{display:none}.plan .pad + strong{margin-top:clamp(18px,2.4vw,28px)}}
 
 /* contact */
 .end{min-height:100svh;display:grid;align-content:center;text-align:center}
@@ -261,7 +200,7 @@ h1,h2,h3,p{margin:0}
 @media (max-width:767px){body{padding-bottom:76px}}
 
 /* ───────── type: Workshop (Bricolage Grotesque, narrowed headings) ───────── */
-.hero h1,.title,.bstep b,.bstep h3,.price strong,[data-tm] .q-pull{font-weight:700;font-stretch:80%}
+.hero h1,.title,.bstep b,.bstep h3{font-weight:700;font-stretch:80%}
 .hero h1{font-size:clamp(3.2rem,10.5vw,8.75rem);line-height:.92;letter-spacing:-.022em;max-width:11ch}
 .title{font-size:clamp(3rem,9.5vw,7.75rem);line-height:.92;letter-spacing:-.022em;margin-top:14px;text-wrap:balance}
 .who{font-weight:700;font-size:clamp(1.25rem,2.2vw,1.625rem);font-stretch:80%;letter-spacing:-.005em;line-height:1.1}
@@ -270,13 +209,8 @@ h1,h2,h3,p{margin:0}
 .more{font-weight:600}
 .logo{font-weight:800;font-stretch:85%;font-size:1.25rem;letter-spacing:-.02em}
 .btn{font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
-.type strong{font-weight:700;font-stretch:85%;font-size:clamp(1.25rem,2.4vw,1.75rem);letter-spacing:-.02em;line-height:1.05}
 .bstep b{font-size:clamp(5rem,13vw,9.5rem);letter-spacing:-.03em;line-height:.85}
 .bstep h3{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.03em;margin-top:8px}
-.price h3{font-weight:700;font-size:1.5rem;letter-spacing:-.02em}
-.price strong{font-size:clamp(3.2rem,7.4vw,5rem);letter-spacing:-.025em;line-height:.95}
-[data-tm] .q-pull{font-size:clamp(1.75rem,3vw,2.6rem)!important;letter-spacing:-.03em;line-height:1!important}
-.tm-link.wip,.tD-h{font-family:inherit;text-transform:none;letter-spacing:0;font-size:.9375rem;font-weight:600}
 .sec{padding-block:clamp(88px,13vw,180px)}
 /* PC: each product panel fits the screen and stops at the top edge (heading stays visible) */
 @media (min-width:1024px){.stack > .sec{padding-block:56px}}
@@ -303,43 +237,44 @@ h1,h2,h3,p{margin:0}
 .intro-dots{position:absolute;left:0;right:0;top:calc(60% - 34px);display:flex;justify-content:center;gap:8px;pointer-events:none}
 .intro-dots i{width:6px;height:6px;border-radius:3px;background:#0F2A1D;opacity:.18;transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .intro-dots i.on{width:20px;opacity:.85}
+.intro .intro-btn{pointer-events:auto;min-height:48px;padding:0 22px;font-size:1rem;margin-top:20px}
+.intro .intro-btn svg{width:18px;height:18px}
 @media (min-aspect-ratio:1/1){.intro-copy{top:62%}.intro-dots{top:calc(62% - 34px)}}
+/* PC: two halves. Words on the left, the 3D icon larger on the right (positions match hero3d.js: icon at 72% across, 47% down) */
+@media (min-width:1024px) and (min-aspect-ratio:5/4){
+  .intro-copy{left:9%;right:auto;top:50%;width:48%;transform:translateY(-50%);text-align:left;padding:0}
+  .intro h1{font-size:clamp(5rem,9vw,10rem)}
+  .intro .dot{margin:0 .14em}
+  .intro .t2{font-size:clamp(24px,1.9vw,30px);margin-top:18px}
+  .intro .t3{font-size:clamp(17px,1.25vw,20px);margin-top:6px}
+  .intro .intro-btn{margin-top:32px;min-height:56px;padding:0 28px;font-size:1.0625rem}
+  .intro .intro-btn svg{width:20px;height:20px}
+  .intro-poster{left:72%;top:47%;width:calc(27cqh * 2.4)}
+  .intro-dots{left:44%;right:0;top:74%}
+}
 @media (prefers-reduced-motion:no-preference){
   .intro-copy>*{opacity:0;transform:translateY(14px);animation:fade .7s var(--ease) forwards}
-  .intro-copy>:nth-child(2){animation-delay:.1s}.intro-copy>:nth-child(3){animation-delay:.2s}
+  .intro-copy>:nth-child(2){animation-delay:.1s}.intro-copy>:nth-child(3){animation-delay:.2s}.intro-copy>:nth-child(4){animation-delay:.3s}
 }
 
-/* Business types, Pricing, Contact: the "Block by block" look (redesign/3d/blocks.html), plain backgrounds */
+/* Pricing, Contact: left-aligned section headers */
 .bk{--spring:cubic-bezier(.34,1.56,.64,1);text-align:left}
 .bk .sec-h{margin-bottom:clamp(40px,6vw,72px)}
 .bk .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .bk .cond{font-weight:700;font-stretch:80%;letter-spacing:-.022em;line-height:.92;font-size:clamp(3rem,9vw,7.5rem);margin-top:14px}
 .bk .sec-h p:not(.mono){color:var(--sage);font-size:clamp(1.15rem,2vw,1.45rem);margin-top:14px}
-.bk .types{margin-top:0;gap:10px}
-.bk .type{background:rgba(246,243,234,.04);box-shadow:inset 0 0 0 1px rgba(201,162,39,.2);transition:background .35s,transform .5s var(--spring)}
-.bk .type:hover{background:rgba(201,162,39,.1);transform:translateY(-4px)}
-.bk .prices{margin-top:0;gap:14px}
-.bk .price{position:relative;border-radius:4px;padding:18px 24px 30px;background:none;box-shadow:inset 0 0 0 1px rgba(201,162,39,.3)}
-.bk .price.hot{background:var(--gold);color:var(--forest);box-shadow:none}
-.bk .price h3{font-weight:700;font-stretch:85%;font-size:1.5rem}
-.bk .price strong{font-weight:700;font-stretch:80%;font-size:clamp(3rem,6vw,4.4rem);line-height:1;color:var(--gold);margin-top:6px}
-.bk .price.hot strong{color:var(--forest)}
-.bk .price p{color:var(--sage);margin-top:8px}
-.bk .price.hot p{color:rgba(15,42,29,.75)}
+.bk .build{margin-top:0}
+.bk .bstep b{font-size:clamp(3.5rem,6vw,5.5rem);color:var(--gold)}
+.bk .bstep p{color:var(--sage)}
+.bk .sec-h.next{margin-top:clamp(96px,12vw,170px)}
 .bk.end{text-align:center}
 .bk.end .cond{font-size:clamp(3.4rem,10vw,8.5rem);margin-top:0}
-/* block-built models (assets/js/iso.js): blocks drop into place one after another as they scroll in */
-.iso3{display:block;width:100%;height:100%;overflow:visible}
-.iso3.build .vx{opacity:0;transform:translateY(calc(var(--d) * -1px))}
-.iso3.build.in .vx{opacity:1;transform:none;transition:transform .7s var(--spring,ease) calc(var(--i) * 45ms),opacity .25s calc(var(--i) * 45ms)}
-@media (prefers-reduced-motion:reduce){.iso3.build .vx{opacity:1;transform:none}}
-
 /* phones: smaller titles, tighter sections (one title size everywhere, no full-screen padding) */
 @media (max-width:767px){
   :root{--tp:clamp(2.2rem,10.5vw,2.75rem)}
   .intro h1,.sec .title,.bk .cond,.bk.end .cond{font-size:var(--tp);margin-top:6px}
   .sec{padding-block:56px}
-  .stack > .sec[class*="p-"]{min-height:66vh;min-height:66svh;justify-content:flex-start;padding-block:84px 48px}  /* each product fills the screen, content starts near the top */
+  .stack > .sec[class*="p-"]{min-height:0;justify-content:center;padding-block:72px 64px}  /* each product only as tall as its content */
   .stack .stage{padding-inline:14px}
   .stage{margin-top:28px}
   .line{font-size:1.05rem;margin-top:10px}
@@ -349,14 +284,18 @@ h1,h2,h3,p{margin:0}
   .bstep h3{font-size:1.6rem;margin-top:4px}
   .bk .sec-h{margin-bottom:28px}
   .bk .sec-h p:not(.mono){font-size:1.05rem;margin-top:8px}
-  .bk .prices{gap:10px}
-  .bk .price{padding:10px 18px 18px}
-    .bk .price h3{font-size:1.25rem}
-  .bk .price strong{font-size:2.5rem}
-  .bk .price p{margin-top:4px}
-  .care{margin-top:16px}
-  [data-tm] .tD-p .fig{height:150px}
-  .end{min-height:0;padding-block:56px}
+  .end{min-height:0;padding-block:72px}
+  /* first screen: shorter, bigger icon and title, one group in the middle (icon size and place match hero3d.js) */
+  .intro{height:80vh;height:80svh}
+  .intro-poster{top:38%;width:calc(min(42cqw,20cqh) * 2.4)}
+  .intro-dots{top:calc(58% - 26px)}
+  .intro-copy{top:58%}
+  .intro h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+  /* How we build + Pricing: centred like the rest of the phone page */
+  .bk{text-align:center}
+  .bk .sec-h.next{margin-top:72px}
+  .prices{text-align:center;gap:48px}
+  .plan ul{justify-items:center}
     .end .acts{margin-top:24px}
   .end .meta{margin-top:20px}
 }
@@ -378,7 +317,8 @@ h1,h2,h3,p{margin:0}
     <div class="intro-copy">
       <h1><span class="w1">Saleng</span><i class="dot" aria-hidden="true"></i><span class="w2">Digital</span></h1>
       <p class="t2">Systems and automations</p>
-      <p class="t3">Built around how you work</p>
+      <p class="t3">La Trinidad, Benguet</p>
+      <a class="btn gold intro-btn" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us</a>
     </div>
   </section>
 
@@ -413,21 +353,7 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 3 · Kiosk -->
-  <section class="sec light p-kiosk">
-    <div class="wrap">
-      <p class="who">ACA Laundry · La Trinidad</p>
-      <h2 class="title">Self-service kiosk.</h2>
-      <p class="line">Customers order. They get a text when it's ready.</p>
-      <div class="stage"><div class="scene c-kiosk">
-        <div class="kiosk"><div class="cab"><div class="sign">Laundry</div><div class="scr"><img src="assets/img/kiosk.webp" width="1200" height="1800" alt="ACA Laundry's order kiosk" loading="lazy"></div><div class="chin"></div></div><div class="post"></div><div class="plate"></div></div>
-        <div class="sms" aria-hidden="true"><b>ACA Laundry</b>Hi Rose! Your laundry is ready for pickup.</div>
-      </div></div>
-      <a class="more" href="work/auntie-analyn.html">See the build →</a>
-    </div>
-  </section>
-
-  <!-- 4 · Document generator -->
+  <!-- 3 · Document generator -->
   <section class="sec dark p-doc">
     <div class="wrap">
       <p class="who">CCDC Registrar · La Trinidad</p>
@@ -442,60 +368,46 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <!-- 5 · Client tracker -->
-  <section class="sec light p-track">
+  <!-- Who we build for -->
+  <section id="services" class="sec light p-biz">
     <div class="wrap">
-      <p class="who">Garcia Accounting · La Trinidad</p>
-      <h2 class="title">Client tracker.</h2>
-      <p class="line">Every client. Every deadline. One place.</p>
-      <div class="stage"><div class="scene c-track">
-        <div class="laptop"><div class="lid"><div class="scr"><img src="assets/img/garcia.webp" width="1800" height="1125" alt="Garcia Accounting's client tracker on a laptop" loading="lazy"></div></div><div class="base"></div></div>
-        <div class="phone"><div class="scr"><img src="assets/img/garcia-phone.webp" width="600" height="1298" alt="The same tracker on a phone" loading="lazy"></div></div>
-        <div class="glow"></div>
-      </div></div>
-      <a class="more" href="work/garcia.html">See the build →</a>
-    </div>
-  </section>
-
-  <!-- Business types -->
-  <section id="services" class="sec dark bk p-biz">
-    <div class="wrap">
-      <div class="sec-h" data-reveal><p class="mono">Every system is custom built</p><h2 class="cond">What business do you run?</h2><p>Tap yours to see what we built.</p></div>
-      <div class="types">
-        <a class="type" href="business.html?type=retail" data-biz="retail" data-reveal><span class="m"></span><strong>Retail and food</strong></a>
-        <a class="type" href="business.html?type=services" data-biz="services" data-reveal><span class="m"></span><strong>Services</strong></a>
-        <a class="type" href="business.html?type=health" data-biz="health" data-reveal><span class="m"></span><strong>Health and education</strong></a>
-        <a class="type" href="business.html?type=make" data-biz="make" data-reveal><span class="m"></span><strong>Manufacturing and trade</strong></a>
-        <a class="type" href="business.html?type=org" data-biz="org" data-reveal><span class="m"></span><strong>Co-ops and organizations</strong></a>
-        <a class="type" href="business.html?type=other" data-biz="other" data-reveal><span class="m"></span><strong>Something else</strong></a>
-      </div>
+      <h2 class="title" data-reveal>Who we build for.</h2>
+      <p class="line" data-reveal>Every system is built around how you already work.</p>
+      <ul class="aud">
+        <li data-reveal><a href="business.html?type=org"><b>Cooperatives</b><span>Members, savings, loans and CDA reports.</span><i aria-hidden="true">→</i></a></li>
+        <li data-reveal><a href="business.html?type=health"><b>Schools and offices</b><span>Records, requests and documents.</span><i aria-hidden="true">→</i></a></li>
+        <li data-reveal><a href="business.html?type=retail"><b>Shops and services</b><span>Sales, orders and clients.</span><i aria-hidden="true">→</i></a></li>
+      </ul>
+      <p class="aud-else" data-reveal>Something else? <a href="https://m.me/winiieee">Message us</a>.</p>
     </div>
   </section>
 
   </div>
 
-  <!-- How we build -->
-  <section class="sec light">
+  <!-- How we build + Pricing: one green section -->
+  <section id="pricing" class="sec dark bk">
     <div class="wrap">
-      <h2 class="title" data-reveal>How we build.</h2>
+      <div class="sec-h" data-reveal><h2 class="cond">How we build.</h2></div>
       <div class="build">
         <div class="bstep" data-reveal><b>01</b><h3>We visit.</h3><p>Free.</p></div>
         <div class="bstep" data-reveal><b>02</b><h3>We build.</h3><p>1 to 3 weeks. Hardware included.</p></div>
         <div class="bstep" data-reveal><b>03</b><h3>We support.</h3><p>Direct from the builders.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section id="pricing" class="sec dark bk">
-    <div class="wrap">
-      <div class="sec-h" data-reveal><p class="mono">Pick a size</p><h2 class="cond">Pricing.</h2></div>
+      <div class="sec-h next" data-reveal><h2 class="cond">Pricing.</h2></div>
       <div class="prices">
-        <div class="price" data-reveal><h3>Spark</h3><strong data-count="3900" data-pre="₱">₱3,900</strong><p>Small Workflow</p></div>
-        <div class="price" data-reveal><h3>Flame</h3><strong data-count="6900" data-pre="₱">₱6,900</strong><p>Business System</p></div>
-        <div class="price" data-reveal><h3>Bonfire</h3><strong>By quote</strong><p>Custom Operations</p></div>
+        <div class="plan" data-reveal>
+          <p class="for">For cooperatives</p>
+          <h3>Co-op System</h3>
+          <span class="from">From</span><strong data-count="15000" data-pre="₱">₱15,000</strong><span class="per">a year</span>
+          <ul><li>Set by your CDA asset category.</li><li>Unlimited members and staff logins.</li><li>One-time setup from <b>₱10,000</b>.</li></ul>
+        </div>
+        <div class="plan" data-reveal>
+          <p class="for">For businesses</p>
+          <h3>Your Own System</h3>
+          <span class="from pad" aria-hidden="true">&nbsp;</span><strong data-count="700" data-pre="₱">₱700</strong><span class="per">a month</span>
+          <ul><li>Hosting, backups, support and updates included.</li><li>One-time setup <b>₱10,000</b>.</li></ul>
+        </div>
       </div>
-      <p class="care" data-reveal>Care Plan from <b>₱400/month</b></p>
     </div>
   </section>
 
@@ -503,7 +415,11 @@ h1,h2,h3,p{margin:0}
   <section id="about" class="sec light tm">
     <div class="wrap">
       <h2 class="title" data-reveal>In their words.</h2>
-      <div data-tm></div>
+      <div class="quotes">
+        <figure class="q" data-reveal><blockquote>A big improvement in how we manage our daily operations.</blockquote><figcaption><b>Fresh Crops Cooperative</b>Board member · <a href="work/fresh-crops.html">See the build →</a></figcaption></figure>
+        <figure class="q" data-reveal><blockquote>A point of sale I can monitor remotely is a huge advantage.</blockquote><figcaption><b>Rena Tilado</b>Snackstop Milkshake Station · <a href="work/doc-rena.html">See the build →</a></figcaption></figure>
+        <figure class="q" data-reveal><blockquote>Everything is already there. Big help for my everyday work!</blockquote><figcaption><b>Garcia, CPA</b>Garcia Accounting · <a href="work/garcia.html">See the build →</a></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -522,7 +438,7 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 </main>
-<footer class="foot dark"><div class="wrap"><span>Saleng Digital · La Trinidad, Benguet</span><span>Custom systems, built by IT students of La Trinidad</span></div></footer>
+<footer class="foot dark"><div class="wrap"><span>Saleng Digital · La Trinidad, Benguet</span><span>Custom systems, built by IT of La Trinidad</span></div></footer>
 
 <nav class="bar" data-bar aria-label="Contact">
   <a class="btn gold" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us</a>
@@ -530,7 +446,7 @@ h1,h2,h3,p{margin:0}
 </nav>
 <script>
 // every product panel gets the height of the tallest one
-(function(){var q='.stack > .sec[class*="p-"]';function eq(){var a=[].slice.call(document.querySelectorAll(q));a.forEach(function(e){e.style.minHeight=''});var m=Math.max.apply(null,a.map(function(e){return e.offsetHeight}));a.forEach(function(e){e.style.minHeight=m+'px'})}
+(function(){var q='.stack > .sec[class*="p-"]';function eq(){var a=[].slice.call(document.querySelectorAll(q));a.forEach(function(e){e.style.minHeight=''});if(innerWidth<768)return;var m=Math.max.apply(null,a.map(function(e){return e.offsetHeight}));a.forEach(function(e){e.style.minHeight=m+'px'})}
 addEventListener('load',eq);addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(eq)})();
 </script>
 <script type="module">
@@ -538,11 +454,7 @@ addEventListener('load',eq);addEventListener('resize',eq);if(document.fonts)docu
 const c = navigator.connection;
 if (!(c && (c.saveData || /2g/.test(c.effectiveType || '')))) import('./assets/js/hero3d.min.js').catch(() => {});   // if it fails, the still picture just stays
 </script>
-<script src="assets/js/iso.js"></script>
-<script>ISO.mount();</script>
 <script src="assets/js/showcase.js"></script>
-<script src="assets/js/biz.js?v=11"></script>
-<script src="assets/js/clients.js?v=4"></script>
 <script>
 // Products stack: on PC every panel stops at the top edge; on phones a panel taller than the screen scrolls until its bottom shows, then the next one slides over it.
 (() => {

@@ -5,56 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Virtual Office · Saleng Digital</title>
 <meta name="description" content="A 3D office where AI agents sit at desks: every job started, stored and tracked in one place, for a developer experimenting with AI agents.">
-<meta name="theme-color" content="#e3a42b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e3a42b'/%3E%3Ctext x='16' y='27' text-anchor='middle' font-family='Arial' font-weight='900' font-size='30' fill='%230b1b12'%3E*%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F2A1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230F2A1D'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C9A227'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<link rel="stylesheet" href="../assets/css/sub.css?v=1">
 </head>
-<body data-page="work" data-root="../">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2Zm1 12.5-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8Z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
+</svg>
 
-<section class="hero small" data-cx=".28" data-cy=".6">
-  <canvas aria-hidden="true"></canvas>
-  <div class="wrap"><div class="in hero-in">
-    <h1 class="fit-box"><span class="fit" data-fit><span>Virtual Office</span></span></h1>
-    <div class="hero-row">
-      <span class="lbl">Case · AI agent office</span>
-      <p class="hero-lead">Every agent, one window.</p>
+<header class="top"><div class="wrap">
+  <a class="home" href="../index.html"><i aria-hidden="true">←</i>Saleng <b aria-hidden="true"></b> Digital</a>
+  <a class="btn gold" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us</a>
+</div></header>
+
+<main>
+  <section class="light head"><div class="wrap">
+    <p class="who">Virtual Office · Baguio City</p>
+    <h1 class="title">AI agent office.</h1>
+    <p class="line">Every agent, one window.</p>
+    <figure class="frame lead-shot" data-reveal><img src="../assets/img/vo-office.webp" alt="The 3D office: agents at their desks, meeting room, records office and boss desk" width="1800" height="1125"></figure>
+  </div></section>
+  <section class="light sec"><div class="wrap">
+    <div class="ba" data-reveal>
+      <div><span>Before</span><p>A dozen terminals. No single view.</p></div>
+      <div class="after"><span>Now</span><p>Every agent, project and note. One office.</p></div>
     </div>
-  </div></div>
-</section>
+  </div></section>
 
-<div class="panel wrap"><div class="in panel-in">
-<main id="main">
+  <section class="dark sec"><div class="wrap">
+    <h2 class="h2" data-reveal>Inside the system.</h2>
+    <div class="grid" data-reveal>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-desks.webp" alt="" loading="lazy"></div><figcaption>Close-up of the agents at their desks</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-boss-zoom.webp" alt="" loading="lazy"></div><figcaption>Close-up of the boss office and records room</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-boss.webp" alt="" loading="lazy"></div><figcaption>The Boss desk: daily briefing, project health, to-do</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-ink.webp" alt="" loading="lazy"></div><figcaption>The office in the Ink and Copper theme</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-records.webp" alt="" loading="lazy"></div><figcaption>The records office: notes, knowledge map and every build</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-graphite.webp" alt="" loading="lazy"></div><figcaption>The office in the Graphite and Sage theme</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/vo-walnut.webp" alt="" loading="lazy"></div><figcaption>The office in the Walnut and Brass theme</figcaption></figure>
+    </div>
+    <p class="note">Screens show demo data.</p>
+  </div></section>
 
-  <section class="chapter" style="margin-top:0">
-    <p class="big-quote">A dozen terminals. <b>No single view.</b></p>
-    <div class="chips"><span>A developer experimenting with AI agents</span><span>Software development</span><span>Baguio City, Benguet</span></div>
-  </section>
+  <section class="dark sec end"><div class="wrap">
+    <h2 class="title" data-reveal>Let's build yours.</h2>
+    <div class="acts" data-reveal>
+      <a class="btn gold" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us on Messenger</a>
+      <div class="row">
+        <a class="btn line-b" href="tel:+639074097035"><svg><use href="#i-call"/></svg>Call</a>
+        <a class="btn line-b" href="mailto:saleng.ph@gmail.com"><svg><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </div>
+    <p class="meta">0907 409 7035 · saleng.ph@gmail.com</p>
+  </div></section>
 
-  <section class="sec">
-    <figure class="pic hero-shot"><img src="../assets/img/vo-office.webp" alt="The 3D office: agents at their desks, meeting room, records office and boss desk" width="1800" height="1125" loading="lazy"></figure>
-  </section>
-
-  <section class="sec gal">
-    <div class="spread"><figure class="pic"><img src="../assets/img/vo-desks.webp" alt="Close-up of the agents at their desks" loading="lazy"></figure><figure class="pic"><img src="../assets/img/vo-boss-zoom.webp" alt="Close-up of the boss office and records room" loading="lazy"></figure></div>
-    <div class="mosaic"><figure class="pic"><img src="../assets/img/vo-boss.webp" alt="The Boss desk: daily briefing, project health, to-do" loading="lazy"></figure><figure class="pic"><img src="../assets/img/vo-ink.webp" alt="The office in the Ink and Copper theme" loading="lazy"></figure><figure class="pic"><img src="../assets/img/vo-records.webp" alt="The records office: notes, knowledge map and every build" loading="lazy"></figure><figure class="pic"><img src="../assets/img/vo-graphite.webp" alt="The office in the Graphite and Sage theme" loading="lazy"></figure><figure class="pic"><img src="../assets/img/vo-walnut.webp" alt="The office in the Walnut and Brass theme" loading="lazy"></figure></div>
-  </section>
-
-  <section class="sec">
-    <p class="gal-cap" style="margin-bottom:56px">Screens show demo data</p>
-    <p class="result">Every agent, project and note. <span>One office.</span></p>
-  </section>
-
-  <nav class="case-nav sec" aria-label="More work">
-    <a href="fresh-crops.html"><span class="lbl">← Previous</span><strong>Fresh Crops Coop</strong></a>
-    <a href="doc-rena.html"><span class="lbl">Next →</span><strong>Snack Stop POS</strong></a>
-  </nav>
-
+  <nav class="light" aria-label="More work"><div class="wrap next">
+    <a href="fresh-crops.html"><span>← Previous</span><b>Fresh Crops Coop</b></a>
+    <a href="doc-rena.html"><span>Next →</span><b>Snack Stop POS</b></a>
+  </div></nav>
 </main>
-</div></div>
+<footer class="foot"><div class="wrap"><span>Saleng Digital · La Trinidad, Benguet</span><span>Custom systems, built by IT of La Trinidad</span></div></footer>
 
-<script src="../assets/js/content.js"></script>
-<script src="../assets/js/site.js?v=20"></script>
+<nav class="bar" aria-label="Contact">
+  <a class="btn gold" href="https://m.me/winiieee"><svg><use href="#i-msg"/></svg>Message us</a>
+  <a class="btn line-b" href="tel:+639074097035" aria-label="Call 0907 409 7035"><svg><use href="#i-call"/></svg>Call</a>
+</nav>
+<script src="../assets/js/sub.js?v=1"></script>
 </body>
 </html>

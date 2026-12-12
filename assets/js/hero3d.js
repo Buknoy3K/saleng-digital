@@ -11,8 +11,16 @@ if (canvas) {
   const sh = shadow(.16); S.scene.add(sh);
   const dots = [...document.querySelectorAll('[data-hero-dots] i')];
 
-  let unit = 1, cy = 0;
-  S.onResize(s => { const tall = s.h > s.w; unit = tall ? Math.min(s.vw * .33, s.vh * .16) : s.vh * .2; cy = s.vh * (tall ? .10 : .12); });
+  // wide screens (PC): words on the left half, a larger icon on the right half; phones: icon centred above the words
+  let unit = 1, cx = 0, cy = 0;
+  S.onResize(s => {
+    // same tests as the CSS media queries, so the 3D icon and the still picture always sit in the same place
+    const tall = s.h > s.w, split = matchMedia('(min-width:1024px) and (min-aspect-ratio:5/4)').matches,
+      phone = matchMedia('(max-width:767px)').matches;
+    unit = tall ? (phone ? Math.min(s.vw * .42, s.vh * .2) : Math.min(s.vw * .33, s.vh * .16)) : split ? s.vh * .27 : s.vh * .2;
+    cx = split ? s.vw * .22 : 0;
+    cy = s.vh * (tall ? (phone ? .12 : .10) : split ? .03 : .12);
+  });
 
   let cur = 0, prev = -1, since = 0, swap = 1;          // swap: 0..1 progress of the change
   const go = d => { prev = cur; cur = (cur + d + toys.length) % toys.length; swap = 0; since = 0; dots.forEach((el, i) => el.classList.toggle('on', i === cur)); };
@@ -40,9 +48,9 @@ if (canvas) {
       ty.pivot.visible = k > .001;
       if (!ty.pivot.visible) return;
       ty.pivot.scale.setScalar(unit * k);
-      ty.pivot.position.set(0, cy + (still ? 0 : Math.sin(t * 1.1) * .05 * unit) + lift * .3 * unit, 0);
+      ty.pivot.position.set(cx, cy + (still ? 0 : Math.sin(t * 1.1) * .05 * unit) + lift * .3 * unit, 0);
       ty.pivot.rotation.set(.22, -.45 + turn + (still ? 0 : Math.sin(t * 1.4) * .25), 0);
     });
-    sh.position.set(0, cy - unit * .75, 0); sh.scale.setScalar(unit * 1.6); sh.material.opacity = .16;
+    sh.position.set(cx, cy - unit * .75, 0); sh.scale.setScalar(unit * 1.6); sh.material.opacity = .16;
   });
 }
