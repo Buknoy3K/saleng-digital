@@ -32,8 +32,9 @@ No stored data. Words and prices are in the HTML; the group lists are in `biz.js
 ## Risky spots
 - Editing `hero3d.js`/`icons3d.js` does nothing until `npm run build:3d`; the icon's place must match the `.intro-poster` CSS (same media queries).
 - PC pages are drawn at 67% (`html{zoom:.67}`), in both `index.html` and `sub.css`.
+- Home page text sizes come only from the `--t-*` scale at the top of `index.html` (6 sizes); adding a new size fails `tests/home.check.mjs`.
 - Coop screenshots must never show the real address, CDA registration or TIN.
 
 ## How to run and check
 - Run: `node serve.mjs`, then open http://127.0.0.1:8765/
-- Test: `node tests/subpages.check.mjs` (green: "All subpage checks passed."). Screens: taste-skill `inspect.mjs <url> --widths 1440,390` with no script errors.
+- Test: `node tests/home.check.mjs` (green: "All home checks passed.") and `node tests/subpages.check.mjs` (green: "All subpage checks passed."). Screens: taste-skill `inspect.mjs <url> --widths 1440,390` with no script errors.

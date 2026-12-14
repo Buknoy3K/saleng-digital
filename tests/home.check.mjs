@@ -1,0 +1,112 @@
+// Checks the home page first screen and its text sizes, at PC (1440px) and phone (390px) width.
+// Needs the local server running: node serve.mjs   Then: node tests/home.check.mjs [url]
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const URL_ = process.argv[2] || 'http://127.0.0.1:8765/';
+const HEADLINE = 'Software for the co-ops, schools and businesses of Benguet.';
+const SENTENCE = 'Built around how you work.';
+const MAX_SIZES = 6;   // display, heading, price, lead, body, small
+const EDGE = 16;       // no text closer than this to the left or right screen edge
+// fold: the headline must be on the first screen without scrolling. Every size: no first-screen words cut off.
+const SCREENS = [{ name: 'PC', width: 1440, height: 900, mobile: false, fold: true }, { name: 'phone', width: 390, height: 844, mobile: true, fold: true },
+  { name: 'small phone', width: 375, height: 667, mobile: true, fold: true }, { name: 'laptop', width: 1280, height: 720, mobile: false, fold: true },
+  { name: 'tablet', width: 820, height: 1180, mobile: true, fold: true }, { name: 'sideways tablet', width: 820, height: 513, mobile: false, fold: false }];
+const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
+
+let fails = 0;
+const bad = (screen, why) => { fails++; console.log(`FAIL ${screen}: ${why}`); };
+if (!CHROME) { console.log('FAIL: no Chrome or Edge found.'); process.exit(1); }
+
+// --- a tiny Chrome remote-control client (Chrome DevTools Protocol over a WebSocket) ---
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=0',
+  `--user-data-dir=${mkdtempSync(join(tmpdir(), 'home-check-'))}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const wsUrl = await new Promise((ok, no) => {
+  let buf = '';
+  chrome.stderr.on('data', d => { buf += d; const m = buf.match(/ws:\/\/\S+/); if (m) ok(m[0]); });
+  setTimeout(() => no(new Error('Chrome did not start')), 15000);
+});
+const ws = new WebSocket(wsUrl);
+await new Promise(ok => ws.addEventListener('open', ok));
+let nextId = 0; const waiting = new Map(); const errors = [];
+ws.addEventListener('message', e => {
+  const m = JSON.parse(e.data);
+  if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); }
+  if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+});
+const send = (method, params = {}, sessionId) => new Promise((ok, no) => {
+  const id = ++nextId; waiting.set(id, m => m.error ? no(new Error(m.error.message)) : ok(m.result));
+  setTimeout(() => no(new Error(`Chrome did not answer ${method}`)), 30000);
+  ws.send(JSON.stringify({ id, method, params, sessionId }));
+});
+const sleep = ms => new Promise(ok => setTimeout(ok, ms));
+
+// Runs inside the page: what the first screen says, the text sizes used, overlaps and edge gaps.
+function probe(headline, sentence, edge) {
+  const W = innerWidth, H = innerHeight;
+  const shown = el => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; } return true; };
+  const intro = document.querySelector('.intro');
+  const words = intro ? intro.innerText.replace(/\s+/g, ' ') : '';
+  const lineOf = t => [...(intro?.querySelectorAll('h1,h2,p,a') || [])].find(e => e.innerText.replace(/\s+/g, ' ').trim() === t);
+  const head = lineOf(headline), sent = lineOf(sentence);
+  const inView = e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= H && r.width > 0; };
+  // text sizes, as drawn (font size x any zoom), for every visible piece of text on the page
+  const sizes = new Map(), nearEdge = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) {
+    const el = n.parentElement; if (!n.textContent.trim() || !el || el.closest('svg,script,style,[aria-hidden="true"]') || !shown(el)) continue;
+    const px = Math.round(parseFloat(getComputedStyle(el).fontSize) * (el.currentCSSZoom || 1));
+    if (!sizes.has(px)) sizes.set(px, n.textContent.trim().slice(0, 30));
+    const range = document.createRange(); range.selectNodeContents(n);
+    for (const r of range.getClientRects()) if (r.width > 1 && (r.left < edge || r.right > W - edge)) { nearEdge.push(`"${n.textContent.trim().slice(0, 30)}" (${Math.round(Math.min(r.left, W - r.right))}px)`); break; }
+  }
+  // the 3D icon is drawn where the poster picture sits; its middle 60% is the icon itself
+  const poster = document.querySelector('.intro-poster')?.getBoundingClientRect();
+  const overlap = [];
+  if (poster) {
+    const ix = poster.width * .2, iy = poster.height * .2;
+    const icon = { l: poster.left + ix, r: poster.right - ix, t: poster.top + iy, b: poster.bottom - iy };
+    for (const e of intro.querySelectorAll('.intro-copy h1,.intro-copy h2,.intro-copy p,.intro-copy a')) {
+      const r = e.getBoundingClientRect();
+      if (r.left < icon.r && r.right > icon.l && r.top < icon.b && r.bottom > icon.t) overlap.push(e.innerText.trim().slice(0, 30));
+    }
+  }
+  const box = intro?.getBoundingClientRect();
+  const clipped = box ? [...intro.querySelectorAll('.intro-copy > *')].filter(e => { const r = e.getBoundingClientRect(); return r.bottom > box.bottom || r.top < box.top; }).map(e => e.innerText.trim().slice(0, 30)) : [];
+  return { clipped, words, head: !!head, headInView: !!head && inView(head), sent: !!sent, sentInView: !!sent && inView(sent),
+    sizes: [...sizes].sort((a, b) => a[0] - b[0]), nearEdge, overlap };
+}
+
+try {
+const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+await send('Runtime.enable', {}, sessionId);
+await send('Page.enable', {}, sessionId);
+
+for (const s of SCREENS) {
+  errors.length = 0;
+  await send('Emulation.setDeviceMetricsOverride', { width: s.width, height: s.height, deviceScaleFactor: 1, mobile: s.mobile }, sessionId);
+  await send('Page.navigate', { url: URL_ }, sessionId);
+  await sleep(3500);  // page, fonts and the 3D icon
+  const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${probe})(${JSON.stringify(HEADLINE)},${JSON.stringify(SENTENCE)},${EDGE})`, returnByValue: true }, sessionId);
+  const label = `${s.name} ${s.width}px`;
+  if (exceptionDetails) { bad(label, `page check crashed: ${exceptionDetails.exception?.description || exceptionDetails.text}`); continue; }
+  const p = result.value;
+  if (!p.head) bad(label, `first screen does not show the headline "${HEADLINE}"`);
+  else if (s.fold && !p.headInView) bad(label, 'headline is not fully on the first screen');
+  if (!p.sent) bad(label, `first screen does not show "${SENTENCE}"`);
+  else if (s.fold && !p.sentInView) bad(label, 'sentence is not fully on the first screen');
+  if (p.clipped.length) bad(label, `first-screen words cut off: ${p.clipped.join(', ')}`);
+  if (p.sizes.length > MAX_SIZES) bad(label, `${p.sizes.length} text sizes (most ${MAX_SIZES}): ${p.sizes.map(([px, t]) => `${px}px "${t}"`).join(', ')}`);
+  if (p.overlap.length) bad(label, `text over the 3D icon: ${p.overlap.join(', ')}`);
+  if (p.nearEdge.length) bad(label, `text within ${EDGE}px of the edge: ${p.nearEdge.slice(0, 5).join(', ')}`);
+  for (const e of errors) bad(label, `script error: ${e}`);
+  console.log(`${label}: ${p.sizes.length} text sizes (${p.sizes.map(([px]) => px).join(', ')})`);
+}
+
+} catch (e) { bad('check', e.message); } finally { ws.close(); chrome.kill(); }
+console.log(fails ? `\n${fails} problem(s).` : 'All home checks passed.');
+process.exit(fails ? 1 : 0);
