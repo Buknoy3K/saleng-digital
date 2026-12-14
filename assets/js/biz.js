@@ -2,7 +2,7 @@
 (function () {
   var BUILT = {
     coop:   { who: 'Fresh Crops Coop · La Trinidad', name: 'Cooperative OS.', res: 'The whole co-op on one screen.', img: 'assets/img/coop-dash.webp', url: 'work/fresh-crops.html' },
-    ccdc:   { who: 'CCDC Registrar · La Trinidad', name: 'Document generator.', res: '10 to 30 minutes per document. Now seconds.', img: 'assets/img/docgen.webp', url: 'work/ccdc.html' },
+    ccdc:   { who: 'CCDC Registrar · La Trinidad', name: 'Registrar OS.', res: '10 to 30 minutes per document. Now seconds.', img: 'assets/img/regos-board.webp', url: 'work/ccdc.html' },
     garcia: { who: 'Garcia Accounting · La Trinidad', name: 'BIR deadline tracker.', res: "Every client's BIR deadlines in one place.", img: 'assets/img/garcia.webp', url: 'work/garcia.html' },
     snack:  { who: 'Snack Stop · La Trinidad', name: 'Custom-built POS.', res: 'She sees every sale as it happens, 9 km away.', img: 'assets/img/pos.webp', url: 'work/doc-rena.html' }
   };

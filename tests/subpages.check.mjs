@@ -38,6 +38,25 @@ for (const page of PAGES) {
   }
 }
 
+// The CCDC piece shows Registrar OS (not the old Document Generator), on its own screenshots, everywhere it appears.
+{
+  const text = async p => (await fetch(new URL(p, BASE))).text();
+  const home = await text('index.html'), biz = await text('assets/js/biz.js'), ccdc = await text('work/ccdc.html');
+  for (const [p, src] of [['index.html', home], ['assets/js/biz.js', biz], ['work/ccdc.html', ccdc]]) {
+    if (/document generator/i.test(src)) bad(p, 'still says "Document generator"');
+    if (!/Registrar OS/.test(src)) bad(p, 'does not say "Registrar OS"');
+    if (/docgen|ccdc-(?:doc|home|transcript|otr|gwa|portal|graduation|sls)/.test(src)) bad(p, 'still shows an old DOC GEN picture');
+  }
+  if (!/<h1 class="title">Registrar OS\.<\/h1>/.test(ccdc)) bad('work/ccdc.html', 'heading should be "Registrar OS."');
+  const panel = (home.match(/<!-- 3 ·[\s\S]*?<\/section>/) || [''])[0];
+  if (!/Registrar OS\./.test(panel) || !/Half an hour of typing\. Now, seconds\./.test(panel)) bad('index.html', 'panel 3 should say "Registrar OS." with the same line');
+  const og = (home.match(/property="og:image" content="https:\/\/saleng\.digital\/([^"]+)"/) || [])[1];
+  if (!og || !/regos-/.test(og)) bad('index.html', 'share picture should be a Registrar OS picture');
+  else if (!(await linkOk(new URL(og, BASE)))) bad('index.html', `share picture ${og} is missing`);
+  const shots = ccdc.match(/regos-[\w-]+\.webp/g) || [];
+  if (new Set(shots).size < 7) bad('work/ccdc.html', `should show at least 7 Registrar OS pictures (has ${new Set(shots).size})`);
+}
+
 if (!CHROME) { console.log('FAIL: no Chrome or Edge found, so the group pages could not be checked.'); process.exit(1); }
 // "Who we build for" pages are filled in by a script, so read them through a real browser.
 for (const [type, name] of Object.entries(GROUPS)) {
