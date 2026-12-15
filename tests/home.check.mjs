@@ -12,7 +12,7 @@ const MAX_SIZES = 6;   // display, heading, price, lead, body, small
 const EDGE = 16;       // no text closer than this to the left or right screen edge
 // fold: the headline must be on the first screen without scrolling. Every size: no first-screen words cut off.
 const SCREENS = [{ name: 'PC', width: 1440, height: 900, mobile: false, fold: true }, { name: 'phone', width: 390, height: 844, mobile: true, fold: true },
-  { name: 'small phone', width: 375, height: 667, mobile: true, fold: true }, { name: 'laptop', width: 1280, height: 720, mobile: false, fold: true },
+  { name: 'small phone', width: 375, height: 667, mobile: true, fold: true }, { name: 'narrow phone', width: 360, height: 740, mobile: true, fold: true }, { name: 'laptop', width: 1280, height: 720, mobile: false, fold: true },
   { name: 'tablet', width: 820, height: 1180, mobile: true, fold: true }, { name: 'sideways tablet', width: 820, height: 513, mobile: false, fold: false }];
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
@@ -76,7 +76,11 @@ function probe(headline, sentence, edge) {
   }
   const box = intro?.getBoundingClientRect();
   const clipped = box ? [...intro.querySelectorAll('.intro-copy > *')].filter(e => { const r = e.getBoundingClientRect(); return r.bottom > box.bottom || r.top < box.top; }).map(e => e.innerText.trim().slice(0, 30)) : [];
-  return { clipped, words, head: !!head, headInView: !!head && inView(head), sent: !!sent, sentInView: !!sent && inView(sent),
+  // phone: headline lines and room under the button
+  const headLines = head ? Math.round(head.getBoundingClientRect().height / parseFloat(getComputedStyle(head).lineHeight)) : 0;
+  const btn = intro?.querySelector('.intro-btn')?.getBoundingClientRect();
+  const btnGap = btn && box ? Math.round(Math.min(box.bottom, H) - btn.bottom) : null;  // to the visible bottom of the first screen
+  return { headLines, btnGap, clipped, words, head: !!head, headInView: !!head && inView(head), sent: !!sent, sentInView: !!sent && inView(sent),
     sizes: [...sizes].sort((a, b) => a[0] - b[0]), nearEdge, overlap };
 }
 
@@ -99,6 +103,9 @@ for (const s of SCREENS) {
   else if (s.fold && !p.headInView) bad(label, 'headline is not fully on the first screen');
   if (!p.sent) bad(label, `first screen does not show "${SENTENCE}"`);
   else if (s.fold && !p.sentInView) bad(label, 'sentence is not fully on the first screen');
+  if (s.mobile && s.width < 768 && p.headLines > 2) bad(label, `headline takes ${p.headLines} lines (most 2 on a phone)`);
+  if (p.btnGap === null) bad(label, 'first screen has no Message us button');
+  else if (s.mobile && s.width < 768 && p.btnGap < 56) bad(label, `button only ${p.btnGap}px above the bottom of the first screen (least 56)`);
   if (p.clipped.length) bad(label, `first-screen words cut off: ${p.clipped.join(', ')}`);
   if (p.sizes.length > MAX_SIZES) bad(label, `${p.sizes.length} text sizes (most ${MAX_SIZES}): ${p.sizes.map(([px, t]) => `${px}px "${t}"`).join(', ')}`);
   if (p.overlap.length) bad(label, `text over the 3D icon: ${p.overlap.join(', ')}`);
