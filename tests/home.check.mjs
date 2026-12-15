@@ -10,6 +10,7 @@ const HEADLINE = 'Software for the co-ops, schools and businesses of Benguet.';
 const SENTENCE = 'Built around how you work.';
 const MAX_SIZES = 6;   // display, heading, price, lead, body, small
 const EDGE = 16;       // no text closer than this to the left or right screen edge
+const DOTS_GAP = 6;    // phone: least empty px between the 3D icon and the dots under it
 // fold: the headline must be on the first screen without scrolling. Every size: no first-screen words cut off.
 const SCREENS = [{ name: 'PC', width: 1440, height: 900, mobile: false, fold: true }, { name: 'phone', width: 390, height: 844, mobile: true, fold: true },
   { name: 'small phone', width: 375, height: 667, mobile: true, fold: true }, { name: 'narrow phone', width: 360, height: 740, mobile: true, fold: true }, { name: 'laptop', width: 1280, height: 720, mobile: false, fold: true },
@@ -84,6 +85,20 @@ function probe(headline, sentence, edge) {
     sizes: [...sizes].sort((a, b) => a[0] - b[0]), nearEdge, overlap };
 }
 
+// Runs inside the page on a screenshot of it: px of empty space between the lowest part of the 3D icon and the dots.
+async function dotsGap(shot) {
+  const img = new Image(); img.src = shot; await img.decode();
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const top = Math.round(document.querySelector('.intro-dots').getBoundingClientRect().top);
+  const bg = g.getImageData(5, top - 40, 1, 1).data;
+  for (let y = top - 1; y > top - 200; y--) {
+    const row = g.getImageData(0, y, img.width, 1).data;   // full width: wide icons can dip at their sides
+    for (let i = 0; i < row.length; i += 4) if (Math.abs(row[i] - bg[0]) + Math.abs(row[i + 1] - bg[1]) + Math.abs(row[i + 2] - bg[2]) > 90) return top - 1 - y;
+  }
+  return 200;
+}
+
 try {
 const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
 const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -110,6 +125,17 @@ for (const s of SCREENS) {
   if (p.sizes.length > MAX_SIZES) bad(label, `${p.sizes.length} text sizes (most ${MAX_SIZES}): ${p.sizes.map(([px, t]) => `${px}px "${t}"`).join(', ')}`);
   if (p.overlap.length) bad(label, `text over the 3D icon: ${p.overlap.join(', ')}`);
   if (p.nearEdge.length) bad(label, `text within ${EDGE}px of the edge: ${p.nearEdge.slice(0, 5).join(', ')}`);
+  if (s.mobile && s.width < 768) {   // phones: watch the icons change for 10 s; none may come within DOTS_GAP px of the dots
+    let least = Infinity;
+    for (let i = 0; i < 25; i++) {
+      const { data } = await send('Page.captureScreenshot', { format: 'png' }, sessionId);
+      const r = await send('Runtime.evaluate', { expression: `(${dotsGap})('data:image/png;base64,${data}')`, awaitPromise: true, returnByValue: true }, sessionId);
+      if (r.exceptionDetails || typeof r.result?.value !== 'number') { least = NaN; break; }
+      least = Math.min(least, r.result.value); await sleep(400);
+    }
+    if (Number.isNaN(least)) bad(label, 'icon-to-dots check could not measure (dots missing or page error)');
+    else if (least < DOTS_GAP) bad(label, `3D icon comes ${least}px from the dots (least ${DOTS_GAP})`);
+  }
   for (const e of errors) bad(label, `script error: ${e}`);
   console.log(`${label}: ${p.sizes.length} text sizes (${p.sizes.map(([px]) => px).join(', ')})`);
 }

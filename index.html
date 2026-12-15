@@ -288,7 +288,8 @@ h1,h2,h3,p{margin:0}
   .end{min-height:0;padding-block:72px}
   /* first screen: shorter, bigger icon and title, one group in the middle (icon size and place match hero3d.js) */
   .intro{height:92vh;height:92svh;min-height:700px}
-  .intro-poster{top:38%;width:calc(min(42cqw,20cqh) * 2.4)}
+  .intro-poster{top:34%;width:calc(min(42cqw,20cqh) * 2.4)}  /* 50% - hero3d.js phone lift (.16) */
+  @container (orientation:landscape){.intro-poster{top:38%}}  /* sideways: hero3d.js keeps .12 */
   .intro-dots{top:calc(56% - 26px)}
   .intro-copy{top:56%}
   /* words under the icon: headline one size down so it fits 2 lines, tighter gaps so the button clears the bottom */

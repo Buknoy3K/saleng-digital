@@ -19,7 +19,7 @@ if (canvas) {
       phone = matchMedia('(max-width:767px)').matches;
     unit = tall ? (phone ? Math.min(s.vw * .42, s.vh * .2) : Math.min(s.vw * .33, s.vh * .16)) : split ? s.vh * .27 : s.vh * .2;
     cx = split ? s.vw * .22 : 0;
-    cy = s.vh * (tall ? (phone ? .12 : .10) : split ? .03 : .12);
+    cy = s.vh * (tall ? (phone ? .16 : .10) : split ? .03 : .12);
   });
 
   let cur = 0, prev = -1, since = 0, swap = 1;          // swap: 0..1 progress of the change
