@@ -60,6 +60,11 @@ ul{list-style:none;margin:0;padding:0}
 .pair{display:grid;gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,64px)}
 .grid{display:grid;gap:clamp(16px,2vw,28px);margin-top:clamp(16px,2vw,28px)}
 @media (min-width:768px){.pair{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:1fr 1fr}}
+.frame a{display:block}
+.papers .frame{aspect-ratio:1275/1950;overflow:hidden}   /* papers differ a little in length: show each from the top, same height */
+.papers .frame a,.papers .frame img{height:100%;object-fit:cover;object-position:top;border-radius:inherit}
+@media (min-width:768px){.grid.papers{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1024px){.grid.papers{grid-template-columns:repeat(5,1fr)}}
 .shot figcaption{margin-top:12px;font-size:1rem;color:var(--sage);text-align:left}
 .light .shot figcaption{color:var(--moss)}
 .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.4vw,36px);margin-top:clamp(40px,5vw,72px)}

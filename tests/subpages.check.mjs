@@ -55,6 +55,25 @@ for (const page of PAGES) {
   else if (!(await linkOk(new URL(og, BASE)))) bad('index.html', `share picture ${og} is missing`);
   const shots = ccdc.match(/regos-[\w-]+\.webp/g) || [];
   if (new Set(shots).size < 7) bad('work/ccdc.html', `should show at least 7 Registrar OS pictures (has ${new Set(shots).size})`);
+
+  // Every page of Registrar OS: 4 labelled sections, the Students app, and one finished paper per document type.
+  for (const [id, title] of [['requests', 'Requests'], ['students', 'Students'], ['documents', 'Documents'], ['papers', 'Finished papers']]) {
+    const sec = (ccdc.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`)) || [''])[0];
+    if (!sec) { bad('work/ccdc.html', `no "${title}" section (id="${id}")`); continue; }
+    if (!new RegExp(`<h2[^>]*>${title}`).test(sec)) bad('work/ccdc.html', `"${id}" section should be headed "${title}"`);
+    if (!/regos-[\w-]+\.webp/.test(sec)) bad('work/ccdc.html', `"${title}" section has no pictures`);
+  }
+  for (const s of ['regos-students', 'regos-student', 'regos-sf10'])
+    if (!ccdc.includes(`${s}.webp`)) bad('work/ccdc.html', `missing Students picture ${s}.webp`);
+  const DOCS = ['grades', 'transcript', 'enrollment', 'grades_enrollment', 'graduation', 'grade_equivalency', 'gwa',
+    'pending_id', 'cmi', 'first_gen', 'pce', 'transfer', 'otr', 'earned_units', 'sf10'];
+  for (const d of DOCS)
+    if (!ccdc.includes(`regos-paper-${d}.webp`)) bad('work/ccdc.html', `no finished paper for ${d} (regos-paper-${d}.webp)`);
+  // Every picture opens full size when clicked.
+  for (const [, img] of ccdc.matchAll(/<figure class="shot">([\s\S]*?)<\/figure>/g)) {
+    const src = (img.match(/<img src="([^"]+)"/) || [])[1];
+    if (src && !img.includes(`<a href="${src}"`)) bad('work/ccdc.html', `${src} does not open full size when clicked`);
+  }
 }
 
 if (!CHROME) { console.log('FAIL: no Chrome or Edge found, so the group pages could not be checked.'); process.exit(1); }
