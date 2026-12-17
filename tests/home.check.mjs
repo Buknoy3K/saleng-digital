@@ -62,7 +62,8 @@ function probe(headline, sentence, edge) {
     const px = Math.round(parseFloat(getComputedStyle(el).fontSize) * (el.currentCSSZoom || 1));
     if (!sizes.has(px)) sizes.set(px, n.textContent.trim().slice(0, 30));
     const range = document.createRange(); range.selectNodeContents(n);
-    for (const r of range.getClientRects()) if (r.width > 1 && (r.left < edge || r.right > W - edge)) { nearEdge.push(`"${n.textContent.trim().slice(0, 30)}" (${Math.round(Math.min(r.left, W - r.right))}px)`); break; }
+    const clip = el.closest('[data-slides]')?.parentElement.getBoundingClientRect();   // the coop slide not showing is clipped off screen, not cut off
+    for (const r of range.getClientRects()) if (r.width > 1 && !(clip && (r.right <= clip.left || r.left >= clip.right)) && (r.left < edge || r.right > W - edge)) { nearEdge.push(`"${n.textContent.trim().slice(0, 30)}" (${Math.round(Math.min(r.left, W - r.right))}px)`); break; }
   }
   // the 3D icon is drawn where the poster picture sits; its middle 60% is the icon itself
   const poster = document.querySelector('.intro-poster')?.getBoundingClientRect();
@@ -97,6 +98,26 @@ async function dotsGap(shot) {
     for (let i = 0; i < row.length; i += 4) if (Math.abs(row[i] - bg[0]) + Math.abs(row[i + 1] - bg[1]) + Math.abs(row[i + 2] - bg[2]) > 90) return top - 1 - y;
   }
   return 200;
+}
+
+// Runs inside the page: the coop panel slides sideways from Fresh Crops to the Coop OS demo while you scroll down.
+// step 'start' reads the panel; step 'scroll' scrolls until the next panel touches the coop panel's bottom (end of the slide).
+function slides(step) {
+  const W = innerWidth, sec = document.querySelector('.p-coop'), track = sec?.querySelector('[data-slides]');
+  const s = track ? [...track.children] : [];
+  if (s.length !== 2) return { error: `coop panel should hold 2 slides (has ${s.length})` };
+  const t = s[1].innerText;
+  if (!/Coop OS/.test(t) || !/Demo/.test(t)) return { error: 'second slide should say "Coop OS" and "Demo"' };
+  if (!s[1].querySelector('.crt img') || s[1].querySelector('.monitor, .tower')) return { error: 'Coop OS slide should show its screen in the retro TV, not the black PC' };
+  if (step === 'scroll') {   // the panel first scrolls up and pins, then the slide plays: keep going until the next panel arrives
+    const next = sec.nextElementSibling, gap = () => next.getBoundingClientRect().top - sec.getBoundingClientRect().bottom;
+    for (let i = 0; i < 20 && gap() > 1; i++) scrollBy(0, Math.max(gap(), 50));
+    return {};
+  }
+  const box = e => { const r = e.querySelector('.title').getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }; };
+  const a = box(s[0]), b = box(s[1]);
+  const gold = +getComputedStyle(sec, '::before').opacity;   // the gold layer that fades in behind the Coop OS slide
+  return { W, a, b, gold, onA: a.l >= 0 && a.r <= W, onB: b.l >= 0 && b.r <= W, under: b.t >= a.b };
 }
 
 try {
@@ -135,6 +156,26 @@ for (const s of SCREENS) {
     }
     if (Number.isNaN(least)) bad(label, 'icon-to-dots check could not measure (dots missing or page error)');
     else if (least < DOTS_GAP) bad(label, `3D icon comes ${least}px from the dots (least ${DOTS_GAP})`);
+  }
+  {   // coop panel: Fresh Crops first; after scrolling through it, the Coop OS demo is on screen
+    const run = async step => (await send('Runtime.evaluate', { expression: `(${slides})('${step}')`, returnByValue: true }, sessionId)).result.value;
+    const a = await run('start');
+    if (a.error) bad(label, a.error);
+    else {
+      if (!a.onA || a.onB) bad(label, 'coop panel should start on Fresh Crops');
+      if (!(a.gold < .1)) bad(label, `coop panel should start forest green (gold layer ${a.gold})`);
+      await run('scroll'); await sleep(600);
+      const b = await run('start');
+      if (!b.onB || b.onA) bad(label, `after scrolling, the Coop OS demo should be on screen (title at ${b.b.l}..${b.b.r}px of ${b.W})`);
+      if (!(b.gold > .9)) bad(label, `coop panel should turn gold behind the Coop OS demo (gold layer ${b.gold})`);
+    }
+  }
+  if (s.name === 'PC' || s.name === 'phone') {   // reduce motion: no sliding, the two slides sit one under the other
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, sessionId);
+    await send('Page.navigate', { url: URL_ }, sessionId); await sleep(2500);
+    const r = (await send('Runtime.evaluate', { expression: `(${slides})('start')`, returnByValue: true }, sessionId)).result.value;
+    if (!r.error && !(r.onA && r.onB && r.under)) bad(label, 'reduce motion: both coop slides should show, one under the other');
+    await send('Emulation.setEmulatedMedia', { features: [] }, sessionId);
   }
   for (const e of errors) bad(label, `script error: ${e}`);
   console.log(`${label}: ${p.sizes.length} text sizes (${p.sizes.map(([px]) => px).join(', ')})`);

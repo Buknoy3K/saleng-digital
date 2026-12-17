@@ -1,7 +1,7 @@
 // Checks the subpages (case pages + "Who we build for" pages) match the new look and have no broken links.
 // Needs the local server running: node serve.mjs   Then: node tests/subpages.check.mjs
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
 const PAGES = ['work/fresh-crops.html', 'work/doc-rena.html', 'work/ccdc.html', 'work/garcia.html',
@@ -74,6 +74,13 @@ for (const page of PAGES) {
     const src = (img.match(/<img src="([^"]+)"/) || [])[1];
     if (src && !img.includes(`<a href="${src}"`)) bad('work/ccdc.html', `${src} does not open full size when clicked`);
   }
+  // New Registrar OS look (2026-12-17): the board and Requests pictures are retaken; the Documents section stays as it was (Wayne's rule).
+  const OLD = '4fe1701';   // last commit with the old-look pictures
+  const same = f => { try { return execFileSync('git', ['show', `${OLD}:assets/img/${f}.webp`]).equals(readFileSync(`assets/img/${f}.webp`)); } catch { return false; } };
+  for (const f of ['regos-board', 'regos-requests', 'regos-board-open', 'regos-request', 'regos-step-build', 'regos-step-release', 'regos-step-claimed', 'regos-history'])
+    if (same(f)) bad(`assets/img/${f}.webp`, 'still the old Registrar OS look');
+  for (const f of ['regos-documents', 'regos-certificate', 'regos-otr', 'regos-transfer'])
+    if (!same(f)) bad(`assets/img/${f}.webp`, 'Documents section picture changed (it must stay as it was)');
 }
 
 if (!CHROME) { console.log('FAIL: no Chrome or Edge found, so the group pages could not be checked.'); process.exit(1); }
